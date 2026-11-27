@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ZFileo - QR Text</title>
+
+</head>
+
+<body>
+
+    <pre id="qrText">Loading...</pre>
+
+    <script>
+
+    const textElement =
+        document.getElementById("qrText");
+
+    const id =
+        window.location.pathname
+            .split("/")
+            .pop();
+
+    fetch(`/api/qr/view-data/${id}`)
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error(
+                    "Unable to load QR text."
+                );
+            }
+
+            return response.json();
+
+        })
+        .then(data => {
+
+            if (!data.success) {
+                throw new Error(
+                    data.message ||
+                    "QR text not found."
+                );
+            }
+
+            const escapeHTML = (text) => {
+
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+};
+
+
+const escapedText =
+    escapeHTML(data.text);
+
+
+const urlRegex =
+    /(https?:\/\/[^\s<]+)/g;
+
+
+const formattedText =
+    escapedText.replace(
+        urlRegex,
+        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+    );
+
+
+textElement.innerHTML =
+    formattedText;
+
+        })
+        .catch(error => {
+
+            console.error(
+                "QR VIEW ERROR:",
+                error
+            );
+
+            textElement.textContent =
+                error.message;
+
+        });
+
+</script>
+
+</body>
+
+</html>

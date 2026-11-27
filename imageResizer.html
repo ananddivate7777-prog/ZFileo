@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title class="notranslate">Image Resizer - ZFileo</title>
+
+<link rel="icon" type="image/png" href="/favicon.png"/>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link rel="stylesheet" href="/FileSourceTest/file-source.css">
+
+<link rel="stylesheet" href="progress-bar.css">
+
+<style>
+/* ================================
+   IMAGE RESIZER - PAGE SPECIFIC CSS
+   ================================ */
+
+.resizer-options {
+  margin-top: 25px;
+  width: 100%;
+}
+
+.resize-mode {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.resize-mode button {
+  border: 1px solid #ddd;
+  background: #fff;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.resize-mode button.active {
+  background: #5b5cf0;
+  color: #fff;
+  border-color: #5b5cf0;
+}
+
+.resize-panel {
+  display: none;
+}
+
+.resize-panel.active {
+  display: block;
+}
+
+.dimension-info {
+  background: #f7f7ff;
+  border: 1px solid #e5e5ff;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.dimension-info strong {
+  color: #5b5cf0;
+}
+
+.dimension-fields {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.dimension-field {
+  flex: 1;
+}
+
+.dimension-field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.dimension-field input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.dimension-x {
+  margin-top: 25px;
+  font-weight: bold;
+  color: #777;
+}
+
+.aspect-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding: 12px 0;
+}
+
+.aspect-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.switch {
+  position: relative;
+  width: 48px;
+  height: 25px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #ccc;
+  border-radius: 30px;
+  transition: 0.2s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+.switch input:checked + .slider {
+  background: #5b5cf0;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(23px);
+}
+
+.percent-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.percent-options button {
+  border: 1px solid #ddd;
+  background: #fff;
+  padding: 10px 17px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.percent-options button.active {
+  background: #5b5cf0;
+  color: #fff;
+  border-color: #5b5cf0;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.preset-option {
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.preset-option:hover {
+  border-color: #5b5cf0;
+}
+
+.preset-option.active {
+  border-color: #5b5cf0;
+  background: #f7f7ff;
+}
+
+.preset-option strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.preset-option span {
+  font-size: 12px;
+  color: #777;
+}
+
+.resize-preview {
+  display: none;
+  margin-top: 25px;
+  padding: 18px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.resize-preview.active {
+  display: block;
+}
+
+.resize-preview h3 {
+  margin-top: 0;
+}
+
+.preview-image-wrapper {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.preview-image-wrapper img {
+  max-width: 100%;
+  max-height: 350px;
+  border-radius: 8px;
+}
+
+.result-info {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+@media (max-width: 600px) {
+  .dimension-fields {
+    gap: 8px;
+  }
+
+  .preset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resize-mode {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .resize-mode button {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+     ========================= -->
+
+<nav class="navbar">
+
+  <div class="logo-z">
+    <img src="logo.png">
+    <a href="index.html" class="nav-links">
+    <span class="notranslate"><span style="color: #5b5cf0;">Z</span>FILEO</span>
+    </a>   
+    </div>
+
+  <ul class="nav-links">
+
+    <!-- PDF TOOLS -->
+    <li class="dropdown">
+      <a href="#">
+        PDF Tools
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+
+      <div class="dropdown-menu">
+        <a href="merge.html">Merge PDF</a>
+        <a href="compress.html">Compress PDF</a>
+        <a href="pdfToImages.html">Split PDF</a>
+        <a href="pdfToPpt.html">PDF to PPT</a>
+        <a href="pptToPdf.html">PPT to PDF</a>
+      </div>
+    </li>
+
+    <!-- IMAGE TOOLS -->
+    <li class="dropdown">
+      <a href="#">
+        Image Tools
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+
+      <div class="dropdown-menu">
+        <a href="ImageToPdf.html">Image to PDF</a>
+        <a href="imageConverter.html">Image Converter</a>
+        <a href="compress.html">Image Compressor</a>
+        <a href="imageResizer.js">Image Resizer</a>
+
+        <a href="imageConverter.html?format=jpg">JPG Converter</a>
+        <a href="imageConverter.html?format=jpeg">JPEG Converter</a>
+        <a href="imageConverter.html?format=png">PNG Converter</a>
+        <a href="imageConverter.html?format=webp">WebP Converter</a>
+        <a href="imageConverter.html?format=gif">GIF Converter</a>
+        <a href="imageConverter.html?format=tiff">TIFF Converter</a>
+        <a href="imageConverter.html?format=avif">AVIF Converter</a>
+      </div>
+    </li>
+
+    <!-- VIDEO TOOLS -->
+    <li class="dropdown">
+      <a href="#">
+        Video Tools
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+
+      <div class="dropdown-menu">
+
+        <div>
+          <a href="VideoToAudio.html">Video to Audio</a>
+          <a href="VideoConverter.html">Video Converter</a>
+          <a href="videoConverter.html?format=mp4">MP4 Converter</a>
+          <a href="videoConverter.html?format=mkv">MKV Converter</a>
+          <a href="videoConverter.html?format=webm">WebM Converter</a>
+          <a href="videoConverter.html?format=avi">AVI Converter</a>
+        </div>
+
+        <div>
+          <a href="videoConverter.html?format=mov">MOV Converter</a>
+          <a href="videoConverter.html?format=wmv">WMV Converter</a>
+          <a href="videoConverter.html?format=flv">FLV Converter</a>
+          <a href="videoConverter.html?format=mpeg">MPEG Converter</a>
+          <a href="videoConverter.html?format=mpg">MPG Converter</a>
+          <a href="videoConverter.html?format=m4v">M4V Converter</a>
+        </div>
+
+        <div>
+          <a href="videoConverter.html?format=y4m">Y4M Converter</a>
+          <a href="videoConverter.html?format=nut">NUT Converter</a>
+          <a href="videoConverter.html?format=ts">TS Converter</a>
+          <a href="videoConverter.html?format=m2ts">M2TS Converter</a>
+          <a href="videoConverter.html?format=mts">MTS Converter</a>
+          <a href="videoConverter.html?format=vob">VOB Converter</a>
+        </div>
+
+        <div>
+          <a href="videoConverter.html?format=ogv">OGV Converter</a>
+          <a href="videoConverter.html?format=f4v">F4V Converter</a>
+          <a href="videoConverter.html?format=asf">ASF Converter</a>
+          <a href="videoConverter.html?format=m2v">M2V Converter</a>
+          <a href="videoConverter.html?format=ogm">OGM Converter</a>
+          <a href="videoConverter.html?format=gif">GIF Converter</a>
+        </div>
+
+        <div>
+          <a href="videoConverter.html?format=ivf">IVF Converter</a>
+        </div>
+
+      </div>
+    </li>
+
+    <!-- AUDIO TOOLS -->
+    <li class="dropdown">
+      <a href="#">
+        Audio Tools
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+
+      <div class="dropdown-menu">
+        <a href="AudioConverter.html">Audio Converter</a>
+        <a href="AudioConverter.html?format=mp3">MP3 Converter</a>
+        <a href="AudioConverter.html?format=mpeg">MPEG Converter</a>
+        <a href="AudioConverter.html?format=wav">WAV Converter</a>
+        <a href="AudioConverter.html?format=aac">AAC Converter</a>
+        <a href="AudioConverter.html?format=flac">FLAC Converter</a>
+        <a href="AudioConverter.html?format=ogg">OGG Converter</a>
+        <a href="AudioConverter.html?format=m4a">M4A Converter</a>
+        <a href="AudioConverter.html?format=wma">WMA Converter</a>
+        <a href="AudioConverter.html?format=opus">OPUS Converter</a>
+        <a href="AudioConverter.html?format=aiff">AIFF Converter</a>
+      </div>
+    </li>
+
+    <!-- MORE -->
+    <li class="dropdown">
+      <a href="#">
+        More
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+
+      <div class="dropdown-menu">
+
+                <a href="QR.html">
+                    Generate QR code
+                </a>
+                
+      </div>
+    </li>
+
+  </ul>
+
+  <!-- SEARCH -->
+
+  <button class="search-btn" id="searchBtn" type="button">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span>Search</span>
+  </button>
+
+  <div class="search-overlay" id="searchOverlay">
+
+    <div class="search-card">
+
+      <div class="search-header">
+
+        <div class="search-input-wrapper">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search ZFileo tools..."
+            autocomplete="off"
+          >
+
+        </div>
+
+        <button
+          class="search-close"
+          id="searchClose"
+          type="button"
+          aria-label="Close search"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+      </div>
+
+      <div
+        class="search-results"
+        id="searchResults"
+      ></div>
+
+      <div
+        class="search-no-results"
+        id="searchNoResults"
+        style="display:none;"
+      >
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <p>No tools found</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div
+    style="
+        display: flex;
+        align-items: center;
+        margin-left: 12px;
+    "
+    id="navbarAuth"
+>
+
+    <!-- LOGGED OUT -->
+
+    <div
+        id="authButtons"
+        style="
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        "
+    >
+
+        <a
+            href="/account/login.html"
+            style="
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 9px 18px;
+                border: 1px solid #5b5cf0;
+                border-radius: 8px;
+                background: transparent;
+                color: #5b5cf0;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            "
+        >
+            Login
+        </a>
+
+
+        <a
+            href="/account/signup.html"
+            style="
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 9px 18px;
+                border: 1px solid #5b5cf0;
+                border-radius: 8px;
+                background: #5b5cf0;
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            "
+        >
+            Sign Up
+        </a>
+
+    </div>
+
+
+    <!-- LOGGED IN -->
+
+    <a
+        href="/account/dashboard.html"
+        id="profileButton"
+        aria-label="Open dashboard"
+        title="Account"
+        style="
+            display: none;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #dedee7;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #171717;
+            text-decoration: none;
+            font-size: 17px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        "
+    >
+        <i class="fa-regular fa-user"></i>
+    </a>
+
+</div>
+
+  <button
+    class="mobile-menu-btn"
+    id="mobileMenuBtn"
+  >
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+</nav>
+
+<!-- ================= MOBILE MENU ================= -->
+
+<div
+    class="mobile-menu"
+    id="mobileMenu"
+>
+
+    <div class="mobile-menu-header">
+
+        <span>
+            Tools
+        </span>
+
+        <button id="closeMobileMenu">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+    <a href="index.html">
+       <i class="fa-solid fa-house"></i> Home
+    </a>
+
+        <!-- ================= MOBILE AUTH ================= -->
+
+<div
+    style="
+        display: flex;
+        align-items: center;
+    "
+    id="mobileNavbarAuth"
+>
+
+    <!-- LOGGED OUT -->
+
+    <div
+        id="mobileAuthButtons"
+        style="
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        "
+    >
+
+        <a
+            href="/account/login.html"
+            style="
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 9px 18px;
+                border: 1px solid #5b5cf0;
+                border-radius: 8px;
+                background: transparent;
+                color: #5b5cf0;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            "
+        >
+            Login
+        </a>
+
+
+        <a
+            href="/account/signup.html"
+            style="
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 9px 18px;
+                border: 1px solid #5b5cf0;
+                border-radius: 8px;
+                background: #5b5cf0;
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            "
+        >
+            Sign Up
+        </a>
+
+    </div>
+
+
+    <!-- LOGGED IN -->
+
+    <a
+        href="/account/dashboard.html"
+        id="mobileProfileButton"
+        aria-label="Open dashboard"
+        title="My Account"
+    >
+        <i class="fa-regular fa-user"></i>
+
+        <span>
+            My Account
+        </span>
+    </a>
+
+</div>
+
+
+    <details>
+
+        <summary>
+
+            PDF Tools
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </summary>
+
+
+        <a href="merge.html">
+                    Merge PDF
+                </a>
+
+                <a href="compress.html">
+                    Compress PDF
+                </a>
+
+                <a href="pdfToImages.html">
+                    Split PDF
+                </a>
+
+                <a href="pdfToPpt.html">
+                    PDF to PPT
+                </a>
+
+                <a href="pptToPdf.html">
+                    PPT to PDF
+                </a>
+
+    </details>
+
+
+    <details>
+
+        <summary>
+
+            Image Tools
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </summary>
+
+
+        <a href="ImageToPdf.html">
+                    Image to PDF
+                </a>
+
+                <a href="compress.html">
+                    Image Compressor
+                </a>
+
+                <a href="imageResizer.html">
+                    Image Resizer
+                </a>
+
+                <a href="imageConverter.html?format=jpg">
+                JPG Converter
+            </a>
+
+            <a href="imageConverter.html?format=jpeg">
+                JPEG Converter
+            </a>
+
+            <a href="imageConverter.html?format=png">
+                PNG Converter
+            </a>
+
+            <a href="imageConverter.html?format=webp">
+                WebP Converter
+            </a>
+
+            <a href="imageConverter.html?format=gif">
+                GIF Converter
+            </a>
+
+            <a href="imageConverter.html?format=tiff">
+                TIFF Converter
+            </a>
+
+            <a href="imageConverter.html?format=avif">
+                AVIF Converter
+            </a>
+
+    </details>
+
+    <details>
+
+        <summary>
+
+            Video Tools
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </summary>
+
+                <a href="VideoToAudio.html">
+                    Video to Audio
+                </a>
+
+                <a href="VideoConverter.html">
+                    Video Converter
+                </a>
+
+                <a href="videoConverter.html?format=mp4">
+                    MP4 Converter
+                </a>
+
+                <a href="videoConverter.html?format=mkv">
+                    MKV Converter
+                </a>
+
+                <a href="videoConverter.html?format=webm">
+                    WebM Converter
+                </a>
+
+                <a href="videoConverter.html?format=avi">
+                    AVI Converter
+                </a>
+
+                <a href="videoConverter.html?format=mov">
+                    MOV Converter
+                </a>
+
+                <a href="videoConverter.html?format=wmv">
+                    WMV Converter
+                </a>
+
+                <a href="videoConverter.html?format=flv">
+                    FLV Converter
+                </a>
+
+                <a href="videoConverter.html?format=mpeg">
+                    MPEG Converter
+                </a>
+
+                <a href="videoConverter.html?format=mpg">
+                    MPG Converter
+                </a>
+
+                <a href="videoConverter.html?format=m4v">
+                    M4V Converter
+                </a>
+
+                <a href="videoConverter.html?format=ts">
+                    TS Converter
+                </a>
+
+                <a href="videoConverter.html?format=m2ts">
+                    M2TS Converter
+                </a>
+
+                <a href="videoConverter.html?format=mts">
+                    MTS Converter
+                </a>
+
+                <a href="videoConverter.html?format=vob">
+                    VOB Converter
+                </a>
+
+                <a href="videoConverter.html?format=ogv">
+                    OGV Converter
+                </a>
+
+                <a href="videoConverter.html?format=f4v">
+                    F4V Converter
+                </a>
+
+                <a href="videoConverter.html?format=asf">
+                    ASF Converter
+                </a>
+
+                <a href="videoConverter.html?format=m2v">
+                    M2V Converter
+                </a>
+
+                <a href="videoConverter.html?format=ogm">
+                    OGM Converter
+                </a>
+
+                <a href="videoConverter.html?format=gif">
+                    GIF Converter
+                </a>
+
+                <a href="videoConverter.html?format=ivf">
+                    IVF Converter
+                </a>
+
+                <a href="videoConverter.html?format=y4m">
+                    Y4M Converter
+                </a>
+
+                <a href="videoConverter.html?format=nut">
+                    NUT Converter
+                </a>
+
+    </details>
+
+    <details>
+
+        <summary>
+
+            Audio Tools
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </summary>
+
+        <a href="AudioConverter.html">
+                    Audio Converter
+                </a>
+
+                <a href="AudioConverter.html?format=mp3">
+                MP3 Converter
+            </a>
+
+            <a href="AudioConverter.html?format=mpeg">
+                MPEG Converter
+            </a>
+
+            <a href="AudioConverter.html?format=wav">
+                WAV Converter
+            </a>
+
+            <a href="AudioConverter.html?format=aac">
+                AAC Converter
+            </a>
+
+            <a href="AudioConverter.html?format=flac">
+                FLAC Converter
+            </a>
+
+            <a href="AudioConverter.html?format=ogg">
+                OGG Converter
+            </a>
+
+            <a href="AudioConverter.html?format=m4a">
+                M4A Converter
+            </a>
+
+            <a href="AudioConverter.html?format=wma">
+                WMA Converter
+            </a>
+
+            <a href="AudioConverter.html?format=opus">
+                OPUS Converter
+            </a>
+
+            <a href="AudioConverter.html?format=aiff">
+                AIFF Converter
+            </a>
+
+    </details>
+
+
+    <details>
+
+        <summary>
+
+            More
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </summary>
+
+                <a href="QR.html">
+                    Generate QR code
+                </a>
+
+    </details>
+
+</div>
+
+<!-- =========================
+     MAIN TOOL
+     ========================= -->
+
+<main class="tool-page">
+
+  <section class="tool-header">
+
+    <h1>Image Resizer</h1>
+
+    <p>
+      Resize your images to custom dimensions, percentages, or popular preset sizes.
+    </p>
+
+  </section>
+
+
+  <!-- =========================
+       RESIZER BOX
+       ========================= -->
+
+  <section class="converter-box">
+
+    <!-- UPLOAD -->
+
+    <div
+      class="upload-box"
+      id="dropArea"
+    >
+
+      <i class="fa-solid fa-image upload-icon"></i>
+
+      <h3>Drop your image file here</h3>
+
+      <p>or</p>
+
+      <input
+        type="file"
+        id="imageFile"
+        accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.tif,.tiff,.ico,.avif,.heic"
+        hidden
+      >
+
+      <button
+                id="chooseBtn"
+                type="button"
+            >
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                Choose Image
+
+            </button>
+
+      <div id="fileList"></div>
+
+      <p
+        class="info"
+        id="fileInfo"
+      >
+        No image selected
+      </p>
+
+    </div>
+
+
+    <!-- =========================
+         RESIZE OPTIONS
+         ========================= -->
+
+    <div class="resizer-options">
+
+      <!-- MODE BUTTONS -->
+
+      <div class="resize-mode">
+
+        <button
+          type="button"
+          class="resize-mode-btn active"
+          data-mode="pixels"
+        >
+          Pixels
+        </button>
+
+        <button
+          type="button"
+          class="resize-mode-btn"
+          data-mode="percentage"
+        >
+          Percentage
+        </button>
+
+        <button
+          type="button"
+          class="resize-mode-btn"
+          data-mode="preset"
+        >
+          Presets
+        </button>
+
+      </div>
+
+
+      <!-- ORIGINAL DIMENSIONS -->
+
+      <div
+        class="dimension-info"
+        id="originalDimensions"
+      >
+        Original dimensions:
+        <strong>Not selected</strong>
+      </div>
+
+
+      <!-- =========================
+           PIXEL MODE
+           ========================= -->
+
+      <div
+        class="resize-panel active"
+        id="pixelsPanel"
+      >
+
+        <div class="dimension-fields">
+
+          <div class="dimension-field">
+
+            <label for="resizeWidth">
+              Width (px)
+            </label>
+
+            <input
+              type="number"
+              id="resizeWidth"
+              min="1"
+              placeholder="Width"
+            >
+
+          </div>
+
+          <div class="dimension-x">
+            ×
+          </div>
+
+          <div class="dimension-field">
+
+            <label for="resizeHeight">
+              Height (px)
+            </label>
+
+            <input
+              type="number"
+              id="resizeHeight"
+              min="1"
+              placeholder="Height"
+            >
+
+          </div>
+
+        </div>
+
+
+        <div class="aspect-row">
+
+          <span class="aspect-label">
+            Maintain Aspect Ratio
+          </span>
+
+          <label class="switch">
+
+            <input
+              type="checkbox"
+              id="maintainAspect"
+              checked
+            >
+
+            <span class="slider"></span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+      <!-- =========================
+           PERCENTAGE MODE
+           ========================= -->
+
+      <div
+        class="resize-panel"
+        id="percentagePanel"
+      >
+
+        <div class="percent-options">
+
+          <button
+            type="button"
+            data-percent="25"
+          >
+            25%
+          </button>
+
+          <button
+            type="button"
+            data-percent="50"
+          >
+            50%
+          </button>
+
+          <button
+            type="button"
+            data-percent="75"
+          >
+            75%
+          </button>
+
+          <button
+            type="button"
+            data-percent="100"
+          >
+            100%
+          </button>
+
+        </div>
+
+        <input
+          type="hidden"
+          id="resizePercentage"
+          value=""
+        >
+
+      </div>
+
+
+      <!-- =========================
+           PRESET MODE
+           ========================= -->
+
+      <div
+        class="resize-panel"
+        id="presetPanel"
+      >
+
+        <div class="preset-grid">
+
+          <button
+            type="button"
+            class="preset-option"
+            data-width="1080"
+            data-height="1080"
+          >
+
+            <strong>Instagram Post</strong>
+
+            <span>
+              1080 × 1080 px
+            </span>
+
+          </button>
+
+
+          <button
+            type="button"
+            class="preset-option"
+            data-width="1080"
+            data-height="1920"
+          >
+
+            <strong>Instagram Story</strong>
+
+            <span>
+              1080 × 1920 px
+            </span>
+
+          </button>
+
+
+          <button
+            type="button"
+            class="preset-option"
+            data-width="1280"
+            data-height="720"
+          >
+
+            <strong>YouTube Thumbnail</strong>
+
+            <span>
+              1280 × 720 px
+            </span>
+
+          </button>
+
+
+          <button
+            type="button"
+            class="preset-option"
+            data-width="500"
+            data-height="500"
+          >
+
+            <strong>WhatsApp DP</strong>
+
+            <span>
+              500 × 500 px
+            </span>
+
+          </button>
+
+
+          <button
+            type="button"
+            class="preset-option"
+            data-width="1640"
+            data-height="856"
+          >
+
+            <strong>Facebook Cover</strong>
+
+            <span>
+              1640 × 856 px
+            </span>
+
+          </button>
+
+
+          <button
+            type="button"
+            class="preset-option"
+            data-width="1200"
+            data-height="630"
+          >
+
+            <strong>Facebook Post</strong>
+
+            <span>
+              1200 × 630 px
+            </span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         RESIZE BUTTON
+         ========================= -->
+
+    <button
+      class="convert"
+      id="resizeBtn"
+      type="button"
+    >
+
+      <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+
+      Resize Image
+
+    </button>
+
+
+    <!-- PRIVACY -->
+
+    <div class="privacy-note">
+
+      <i class="fa-solid fa-shield-halved"></i>
+
+      <span>
+        Your files are automatically deleted after processing.
+      </span>
+
+    </div>
+
+
+    <!-- =========================
+         PREVIEW
+         ========================= -->
+
+    <div
+      class="resize-preview"
+      id="resizePreview"
+    >
+
+      <h3>
+        Resized Image
+      </h3>
+
+      <div class="preview-image-wrapper">
+
+        <img
+          id="previewImage"
+          src=""
+          alt="Resized image preview"
+        >
+
+      </div>
+
+      <div
+        class="result-info"
+        id="resultInfo"
+      >
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       HOW TO USE
+       ========================= -->
+
+  <section class="video-info-card">
+
+    <div class="video-info-header">
+
+      <div class="video-info-icon">
+
+        <i class="fas fa-circle-question"></i>
+
+      </div>
+
+      <div>
+
+        <h2>
+          How to use Image Resizer?
+        </h2>
+
+        <p>
+          Resize your images to any suitable dimension in just a few simple steps.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="video-steps">
+
+      <div class="video-step">
+
+        <div class="step-number">
+          1
+        </div>
+
+        <div>
+
+          <h3>
+            Choose your image
+          </h3>
+
+          <p>
+            Click the <strong>Choose Image</strong>
+            button and select the image you want to resize.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="video-step">
+
+        <div class="step-number">
+          2
+        </div>
+
+        <div>
+
+          <h3>
+            Select resize method
+          </h3>
+
+          <p>
+            Choose <strong>Pixels</strong>,
+            <strong>Percentage</strong>,
+            or one of the available <strong>Presets</strong>.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="video-step">
+
+        <div class="step-number">
+          3
+        </div>
+
+        <div>
+
+          <h3>
+            Set your dimensions
+          </h3>
+
+          <p>
+            Enter your desired dimensions or select a preset size.
+            Aspect ratio can be maintained automatically.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="video-step">
+
+        <div class="step-number">
+          4
+        </div>
+
+        <div>
+
+          <h3>
+            Resize and download
+          </h3>
+
+          <p>
+            Click the <strong>Resize Image</strong>
+            button and preview or download your resized image.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       POPULAR SIZES
+       ========================= -->
+
+  <section class="video-info-card specific-converters-card">
+
+    <h2>
+      Popular Image Sizes
+    </h2>
+
+    <div class="specific-converters">
+
+      <a href="imageResizer.html">
+        Instagram Post
+      </a>
+
+      <a href="imageResizer.html">
+        Instagram Story
+      </a>
+
+      <a href="imageResizer.html">
+        YouTube Thumbnail
+      </a>
+
+      <a href="imageResizer.html">
+        WhatsApp DP
+      </a>
+
+      <a href="imageResizer.html">
+        Facebook Cover
+      </a>
+
+      <a href="imageResizer.html">
+        Facebook Post
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- =========================
+     ZFileo DIRECTORY
+     ========================= -->
+
+<!-- =====================================================
+     ZFileo TOOL DIRECTORY
+===================================================== -->
+
+<footer class="ZFileo-footer">
+
+    <!-- ================= TOOL LISTS ================= -->
+
+    <div class="footer-tools">
+
+        <div class="footer-column">
+            <h3>Video Tools</h3>
+            
+      <a href="videoConverter.html?format=mp4">MP4 Converter</a>
+      <a href="videoConverter.html?format=mkv">MKV Converter</a>
+      <a href="videoConverter.html?format=webm">WebM Converter</a>
+      <a href="videoConverter.html?format=mov">MOV Converter</a>
+      <a href="videoConverter.html?format=wmv">WMV Converter</a>
+      <a href="videoConverter.html?format=flv">FLV Converter</a>
+      <a href="videoConverter.html?format=mpeg">MPEG Converter</a>
+      <a href="videoConverter.html?format=mpg">MPG Converter</a>
+      <a href="videoConverter.html?format=m4v">M4V Converter</a>
+      <a href="videoConverter.html?format=mts">MTS Converter</a>
+      <a href="videoConverter.html?format=ogv">OGV Converter</a>
+      <a href="videoConverter.html?format=asf">ASF Converter</a>
+      <a href="videoConverter.html?format=ogm">OGM Converter</a>
+      <a href="videoConverter.html?format=gif">GIF Converter</a>
+      <a href="videoConverter.html?format=ivf">IVF Converter</a>
+      <a href="videoConverter.html?format=y4m">Y4M Converter</a>
+
+        </div>
+
+        <div class="footer-column">
+            <h3>Audio Tools</h3>
+            <a href="AudioConverter.html?format=mp3">MP3 Converter</a>
+      <a href="AudioConverter.html?format=mpeg">MPEG Converter</a>
+      <a href="AudioConverter.html?format=wav">WAV Converter</a>
+      <a href="AudioConverter.html?format=aac">AAC Converter</a>
+      <a href="AudioConverter.html?format=flac">FLAC Converter</a>
+      <a href="AudioConverter.html?format=ogg">OGG Converter</a>
+      <a href="AudioConverter.html?format=m4a">M4A Converter</a>
+      <a href="AudioConverter.html?format=wma">WMA Converter</a>
+      <a href="AudioConverter.html?format=opus">OPUS Converter</a>
+      <a href="AudioConverter.html?format=aiff">AIFF Converter</a>
+
+        </div>
+
+        <div class="footer-column">
+            <h3>Image Tools</h3>
+            
+      <a href="ImageToPdf.html">Image to PDF</a>
+      <a href="compress.html">Image Compressor</a>
+      <a href="imageResizer.html">Image Resizer</a>
+      <a href="imageConverter.html?format=jpg">JPG Converter</a>
+      <a href="imageConverter.html?format=jpeg">JPEG Converter</a>
+      <a href="imageConverter.html?format=png">PNG Converter</a>
+      <a href="imageConverter.html?format=webp">WebP Converter</a>
+      <a href="imageConverter.html?format=gif">GIF Converter</a>
+      <a href="imageConverter.html?format=tiff">TIFF Converter</a>
+      <a href="imageConverter.html?format=avif">AVIF Converter</a>
+
+        </div>
+
+        <div class="footer-column">
+            <h3>PDF Tools</h3>
+            <a href="merge.html">Merge PDF</a>
+      <a href="compress.html">Compress PDF</a>
+      <a href="pdfToImages.html">PDF to Image</a>
+      <a href="pdfToWord.html">PDF to Word</a>
+      <a href="pdfToPpt.html">PDF to PPT</a>
+      <a href="wordToPdf.html">Word to PDF</a>
+      <a href="pptToPdf.html">PPT to PDF</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Document Tools</h3>
+            <a href="pdfToWord.html">PDF to Word</a>
+      <a href="wordToPdf.html">Word to PDF</a>
+      <a href="pdfToPpt.html">PDF to PPT</a>
+      <a href="pptToPdf.html">PPT to PDF</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Other Tools</h3>
+            <a href="qr.html">QR Code Generator</a>
+        </div>
+
+    </div>
+
+
+    <!-- ================= SEPARATE BOTTOM LINKS ================= -->
+
+    <div class="footer-links-social">
+
+        <div class="footer-page-links">
+            <a href="about.html">About Us</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="term.html">Terms</a>
+            <a href="security.html">Security</a>
+        </div>
+
+        <div class="social-page-links">
+            <a href="#" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="#" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+            <a href="#" aria-label="X">
+                <i class="fab fa-x-twitter"></i>
+            </a>
+
+            <a href="#" aria-label="Facebook">
+                <i class="fab fa-facebook"></i>
+            </a>
+
+            <a href="#" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- ================= HR ================= -->
+
+    <div class="footer-line"></div>
+
+
+    <!-- ================= BRAND ================= -->
+
+    <div class="footer-brand-row">
+
+        <a href="index.html" class="footer-logo-link">
+            <img src="logo.png" alt="ZFileo">
+            <span class="notranslate"><span style="color: #5b5cf0;">Z</span>FILEO</span>
+        </a>
+
+        <div class="footer-language">
+
+        <i class="fa-solid fa-globe language-icon"></i>
+
+        <select id="language-select">
+
+          <option value="en" class="notranslate">English</option>
+          <option value="es" class="notranslate">Español</option>
+          <option value="hi" class="notranslate">हिंदी</option>
+          <option value="mr" class="notranslate">मराठी</option>
+          <option value="fr" class="notranslate">Français</option>
+          <option value="ar" class="notranslate">العربية</option>
+          <option value="id" class="notranslate">Bahasa Indonesia</option>
+          <option value="vi" class="notranslate">Tiếng Việt</option>
+          <option value="zh-CN" class="notranslate">简体中文</option>
+          <option value="ja" class="notranslate">日本語</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    
+        <!-- ================= COPYRIGHT ================= -->
+         
+<div class="footer-copyright notranslate">
+    © 2026 ZFileo. All Rights Reserved.
+</div>
+
+
+</footer>
+
+
+<!-- GOOGLE TRANSLATE -->
+
+<div
+  id="google_translate_element"
+  style="display:none;"
+></div>
+
+<div id="google_translate_element"></div>
+
+
+<script>
+
+function googleTranslateElementInit() {
+
+  new google.translate.TranslateElement({
+
+    pageLanguage: 'en',
+
+    includedLanguages:
+      'en,es,hi,mr,fr,ar,id,vi,zh-CN,ja',
+
+    autoDisplay: false
+
+  }, 'google_translate_element');
+
+}
+
+</script>
+
+
+<script
+  src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+</script>
+
+
+<!-- LANGUAGE SCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const languageSelect =
+    document.getElementById("language-select");
+
+  if (!languageSelect) return;
+
+  const savedLanguage =
+    sessionStorage.getItem("ZFileo-language");
+
+  if (savedLanguage) {
+
+    languageSelect.value = savedLanguage;
+
+  } else {
+
+    languageSelect.value = "en";
+
+  }
+
+
+  languageSelect.addEventListener("change", function () {
+
+    const language = this.value;
+
+    sessionStorage.setItem(
+      "ZFileo-language",
+      language
+    );
+
+    const googleSelect =
+      document.querySelector(".goog-te-combo");
+
+    if (!googleSelect) {
+
+      console.log(
+        "Google Translate not loaded yet"
+      );
+
+      return;
+
+    }
+
+    googleSelect.value = language;
+
+    googleSelect.dispatchEvent(
+      new Event("change")
+    );
+
+  });
+
+});
+
+</script>
+
+
+<!-- IMAGE RESIZER JS -->
+
+<script src="imageResizer.js"></script>
+
+<script src="script.js"></script>
+
+<script src="search.js"></script>
+
+
+<!-- =========================
+     FRONTEND PREVIEW LOGIC
+     ========================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const imageFile =
+    document.getElementById("fileInput") ||
+    document.getElementById("imageFile");
+
+  const chooseBtn =
+    document.getElementById("chooseBtn");
+
+  const fileInfo =
+    document.getElementById("fileInfo");
+
+  const fileList =
+    document.getElementById("fileList");
+
+  const dropArea =
+    document.getElementById("dropArea");
+
+  const originalDimensions =
+    document.getElementById("originalDimensions");
+
+  const resizeWidth =
+    document.getElementById("resizeWidth");
+
+  const resizeHeight =
+    document.getElementById("resizeHeight");
+
+  const maintainAspect =
+    document.getElementById("maintainAspect");
+
+  let originalWidth = 0;
+  let originalHeight = 0;
+
+  /* IMAGE SELECTED */
+
+  imageFile.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+
+    fileInfo.textContent =
+      file.name;
+
+
+    fileList.innerHTML =
+      `<div>${file.name}</div>`;
+
+
+    const img =
+      new Image();
+
+    img.onload = function () {
+
+      originalWidth =
+        img.naturalWidth;
+
+      originalHeight =
+        img.naturalHeight;
+
+
+      originalDimensions.innerHTML =
+        `Original dimensions: <strong>${originalWidth} × ${originalHeight} px</strong>`;
+
+
+      resizeWidth.value =
+        originalWidth;
+
+      resizeHeight.value =
+        originalHeight;
+
+    };
+
+
+    img.src =
+      URL.createObjectURL(file);
+
+  });
+
+
+  /* DRAG & DROP */
+
+  dropArea.addEventListener("dragover", function (e) {
+
+    e.preventDefault();
+
+  });
+
+
+  dropArea.addEventListener("drop", function (e) {
+
+    e.preventDefault();
+
+    const files =
+      e.dataTransfer.files;
+
+    if (!files.length) return;
+
+    imageFile.files =
+      files;
+
+    imageFile.dispatchEvent(
+      new Event("change")
+    );
+
+  });
+
+
+  /* ASPECT RATIO */
+
+  resizeWidth.addEventListener("input", function () {
+
+    if (
+      !maintainAspect.checked ||
+      !originalWidth ||
+      !originalHeight
+    ) return;
+
+    const width =
+      parseInt(this.value);
+
+    if (!width) return;
+
+    resizeHeight.value =
+      Math.round(
+        width *
+        originalHeight /
+        originalWidth
+      );
+
+  });
+
+
+  resizeHeight.addEventListener("input", function () {
+
+    if (
+      !maintainAspect.checked ||
+      !originalWidth ||
+      !originalHeight
+    ) return;
+
+    const height =
+      parseInt(this.value);
+
+    if (!height) return;
+
+    resizeWidth.value =
+      Math.round(
+        height *
+        originalWidth /
+        originalHeight
+      );
+
+  });
+
+});
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const closeMobileMenu = document.getElementById("closeMobileMenu");
+
+    /* OPEN MENU */
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", function () {
+            mobileMenu.classList.add("active");
+            document.body.style.overflow = "hidden";
+        });
+    }
+
+    /* CLOSE MENU */
+    if (closeMobileMenu && mobileMenu) {
+        closeMobileMenu.addEventListener("click", function () {
+            mobileMenu.classList.remove("active");
+            document.body.style.overflow = "";
+        });
+    }
+
+    /* LINK CLICK → MENU CLOSE */
+    if (mobileMenu) {
+        mobileMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                mobileMenu.classList.remove("active");
+                document.body.style.overflow = "";
+            });
+        });
+    }
+
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const mobileDetails =
+        document.querySelectorAll(".mobile-menu details");
+
+    mobileDetails.forEach(function (currentDetails) {
+
+        currentDetails.addEventListener("toggle", function () {
+
+            if (!currentDetails.open) {
+                return;
+            }
+
+            mobileDetails.forEach(function (otherDetails) {
+
+                if (otherDetails !== currentDetails) {
+                    otherDetails.removeAttribute("open");
+                }
+
+            });
+
+        });
+
+    });
+
+});
+</script>
+
+<script src="/FileSourceTest/file-source.js"></script>
+
+<script src="account/js/navbar-auth.js"></script>
+
+<script src="progress-bar.js"></script>
+
+</body>
+</html>

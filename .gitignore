@@ -1,0 +1,10 @@
+.env
+credentials
+node_modules
+
+# Local FFmpeg binaries
+ffmpeg-9.0.1-essentials_build/
+
+data/*.db
+data/*.sqlite
+data/*.sqlite3

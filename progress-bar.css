@@ -1,0 +1,56 @@
+/* =====================================================
+   ZFileo - Conversion Progress Bar
+   ===================================================== */
+
+#zfileo-progress-container {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    z-index: 99999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+#zfileo-progress-bar {
+    width: 0%;
+    height: 100%;
+
+    /* Moving shimmer effect */
+    background: linear-gradient(
+        90deg,
+        #5b5cf0 0%,
+        #5b5cf0 40%,
+        #5b5cf0  50%,
+        #5b5cf0 60%,
+        #a9aaf7 100%
+    );
+
+    background-size: 200% 100%;
+
+    transition: width 0.15s linear;
+
+    animation: zfileoProgressShimmer 1.5s linear infinite;
+}
+
+/* =====================================================
+   Progress Bar Shimmer Animation
+   ===================================================== */
+
+@keyframes zfileoProgressShimmer {
+
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+
+}
+
+#zfileo-progress-container.active {
+    opacity: 1;
+}

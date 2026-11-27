@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="ZFileo account dashboard"
+    >
+
+    <title>Dashboard - ZFileo</title>
+
+    <link rel="icon" type="image/png" href="/favicon.png"/>
+
+    <link
+        rel="stylesheet"
+        href="dashboard.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="dashboard-header">
+
+        <div class="header-inner">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="../index.html"
+                class="brand-logo"
+            >
+
+                <img
+                    src="../logo.png"
+                    alt="ZFileo"
+                >
+
+                <span class="notranslate">
+                   <span style="color: #5b5cf0;">Z</span>FILEO
+                </span>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="dashboard-nav">
+
+                <a
+                    href="../index.html"
+                    class="nav-button home-button"
+                >
+                    Home
+                </a>
+
+
+                <button
+                    type="button"
+                    id="logoutBtn"
+                    class="nav-button logout-button"
+                >
+                    Logout
+                </button>
+
+            </nav>
+
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="dashboard-main">
+
+
+        <div class="dashboard-container">
+
+
+            <!-- =================================================
+                 WELCOME CARD
+            ================================================== -->
+
+            <section class="welcome-card">
+
+
+                <div class="welcome-left">
+
+
+                    <div
+                        class="profile-avatar"
+                        id="profileAvatar"
+                    >
+                        A
+                    </div>
+
+
+                    <div class="welcome-content">
+
+                        <p class="welcome-label">
+                            Welcome!
+                        </p>
+
+
+                        <h1 id="userName">
+                            User
+                        </h1>
+
+
+                        <p
+                            class="user-email"
+                            id="userEmail"
+                        >
+                            Loading account...
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="account-badge">
+
+                    <span class="status-dot"></span>
+
+                    <span>
+                        Active
+                    </span>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 OVERVIEW
+            ================================================== -->
+
+            <section class="section-block">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-kicker">
+                            OVERVIEW
+                        </p>
+
+                        <h2>
+                            Your activity
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stats-grid">
+
+
+                    <!-- TOTAL CONVERSIONS -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ↻
+                        </div>
+
+                        <div class="stat-content">
+
+                            <p>
+                                Total Conversions
+                            </p>
+
+                            <strong id="totalConversions">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- FILES PROCESSED -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ▣
+                        </div>
+
+                        <div class="stat-content">
+
+                            <p>
+                                Files Processed
+                            </p>
+
+                            <strong id="filesProcessed">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- RECENT ACTIVITY -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ✓
+                        </div>
+
+                        <div class="stat-content">
+
+                            <p>
+                                Successful
+                            </p>
+
+                            <strong id="successfulConversions">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ACCOUNT AGE -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ◷
+                        </div>
+
+                        <div class="stat-content">
+
+                            <p>
+                                Account Status
+                            </p>
+
+                            <strong id="accountStatus">
+                                Active
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 QUICK TOOLS
+            ================================================== -->
+
+            <section class="section-block">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-kicker">
+                            TOOLS
+                        </p>
+
+                        <h2>
+                            Quick access
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="quick-tools-grid">
+
+
+                    <a
+                        href="../index.html"
+                        class="tool-card"
+                    >
+
+                        <div class="tool-icon">
+                            PDF
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                PDF Tools
+                            </h3>
+
+                            <p>
+                                Convert, merge, compress and manage PDF files.
+                            </p>
+
+                        </div>
+
+                        <span class="tool-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <a
+                        href="../index.html"
+                        class="tool-card"
+                    >
+
+                        <div class="tool-icon">
+                            IMG
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Image Tools
+                            </h3>
+
+                            <p>
+                                Convert, resize and optimize your images.
+                            </p>
+
+                        </div>
+
+                        <span class="tool-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <a
+                        href="../index.html"
+                        class="tool-card"
+                    >
+
+                        <div class="tool-icon">
+                            VID
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Video Tools
+                            </h3>
+
+                            <p>
+                                Convert and manage your video files.
+                            </p>
+
+                        </div>
+
+                        <span class="tool-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <a
+                        href="../index.html"
+                        class="tool-card"
+                    >
+
+                        <div class="tool-icon">
+                            AUD
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Audio Tools
+                            </h3>
+
+                            <p>
+                                Convert and manage your audio files.
+                            </p>
+
+                        </div>
+
+                        <span class="tool-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 RECENT CONVERSIONS
+            ================================================== -->
+
+            <section class="section-block">
+
+
+                <div class="section-heading recent-heading">
+
+                    <div>
+
+                        <p class="section-kicker">
+                            ACTIVITY
+                        </p>
+
+                        <h2>
+                            Recent conversions
+                        </h2>
+
+                        <p class="section-description">
+                            Your latest document and file activity will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div
+                    class="recent-card"
+                    id="recentConversions"
+                >
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div
+                        class="empty-state"
+                        id="emptyConversions"
+                    >
+
+                        <div class="empty-icon">
+                            ↻
+                        </div>
+
+
+                        <h3>
+                            No conversions yet
+                        </h3>
+
+
+                        <p>
+                            Once you convert a file using ZFileo,
+                            your recent activity will appear here.
+                        </p>
+
+
+                        <a
+                            href="../index.html"
+                            class="primary-button"
+                        >
+                            Start a conversion
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ACCOUNT INFORMATION
+            ================================================== -->
+
+            <section class="section-block">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-kicker">
+                            ACCOUNT
+                        </p>
+
+                        <h2>
+                            Account information
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="account-card">
+
+
+                    <div class="account-row">
+
+                        <div>
+
+                            <span class="account-label">
+                                Full Name
+                            </span>
+
+                            <strong id="accountFullName">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="account-row">
+
+                        <div>
+
+                            <span class="account-label">
+                                Email Address
+                            </span>
+
+                            <strong id="accountEmail">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="account-row">
+
+                        <div>
+
+                            <span class="account-label">
+                                Authentication
+                            </span>
+
+                            <strong id="authProvider">
+                                Google
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="account-row">
+
+                        <div>
+
+                            <span class="account-label">
+                                Account Status
+                            </span>
+
+                            <strong id="accountStatusDetail">
+                                Active
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="account-row">
+
+                        <div>
+
+                            <span class="account-label">
+                                Member Since
+                            </span>
+
+                            <strong id="createdAt">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="account-row">
+
+                        <div>
+
+                            <span class="account-label">
+                                Last Login
+                            </span>
+
+                            <strong id="lastLoginAt">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 SECURITY / PRIVACY
+            ================================================== -->
+
+            <section class="info-card">
+
+
+                <div class="info-icon">
+                    ✓
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Your account is secured with Google
+                    </h3>
+
+                    <p>
+                        ZFileo uses your verified Google account
+                        to authenticate you. Your account activity is
+                        associated with your ZFileo account.
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="dashboard-footer">
+
+        <p>
+            © 2026
+            <span class="notranslate">
+                ZFileo
+            </span>.
+            All rights reserved.
+        </p>
+
+    </footer>
+
+
+
+    <!-- EXISTING DASHBOARD SCRIPT -->
+
+    <script src="js/dashboard.js"></script>
+
+
+</body>
+
+</html>
