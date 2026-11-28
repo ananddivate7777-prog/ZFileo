@@ -8,3 +8,4 @@ ffmpeg-9.0.1-essentials_build/
 data/*.db
 data/*.sqlite
 data/*.sqlite3
+temp/

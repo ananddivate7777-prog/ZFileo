@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- HOMEPAGE -->
+    <url>
+        <loc>https://zfileo.com/</loc>
+    </url>
+
+    <!-- IMAGE TOOLS -->
+    <url>
+        <loc>https://zfileo.com/Image-Resizer</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/Image-Converter</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/Image-to-PDF</loc>
+    </url>
+
+    <!-- DOCUMENT TOOLS -->
+    <url>
+        <loc>https://zfileo.com/DOCX-to-PDF</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/PDF-to-Word</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/PDF-to-PPT</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/PPTX-to-PDF</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/Merge-PDF</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/Split-PDF</loc>
+    </url>
+
+    <!-- FILE TOOLS -->
+    <url>
+        <loc>https://zfileo.com/Compress-Files</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/Audio-Converter</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/Video-Converter</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/Video-to-Audio</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/QR-Code-Generator</loc>
+    </url>
+
+    <!-- WEBSITE INFORMATION -->
+    <url>
+        <loc>https://zfileo.com/About-ZFileo</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/Privacy-Policy-ZFileo</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/Terms-Conditions-ZFileo</loc>
+    </url>
+    <url>
+        <loc>https://zfileo.com/Security-ZFileo</loc>
+    </url>
+
+</urlset>

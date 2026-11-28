@@ -26,6 +26,9 @@ const authRoutes =
 const dashboardRoutes =
     require("./account/backend/dashboardRoutes");
 
+const syncRoutes =
+    require("./account/backend/syncRoutes");
+
 // Current Google-only userModel directly uses
 // the existing ZFileo SQLite database.
 require("./account/backend/userModel");
@@ -62,6 +65,44 @@ const { startCleanupScheduler, markDownloaded } = require("./utils/tempCleanup")
 const initializeSecurity = require("./security/security");
 
 initializeSecurity(app);
+
+// ==========================================
+// BLOCK FILE SOURCE TEST - ALL URL VARIATIONS
+// ==========================================
+
+app.use((req, res, next) => {
+
+    let requestPath = req.originalUrl.split("?")[0];
+
+    try {
+        // Decode encoded URL multiple times
+        for (let i = 0; i < 5; i++) {
+            const decoded = decodeURIComponent(requestPath);
+
+            if (decoded === requestPath) break;
+
+            requestPath = decoded;
+        }
+    } catch (error) {
+        return res.status(404).send("404 - Page Not Found");
+    }
+
+    // Normalize URL
+    requestPath = requestPath
+        .replace(/\\/g, "/")
+        .replace(/\/+/g, "/")
+        .toLowerCase();
+
+    // Block file access
+    if (
+        /(?:^|\/)filesourcetest\/file-source\.html(?:\/|$)/i.test(requestPath)
+    ) {
+        return res.status(404).send("404 - Page Not Found");
+    }
+
+    next();
+
+});
 
 
 // ==========================================
@@ -247,7 +288,11 @@ const toolPages = {
     "/Security-ZFileo": "security.html",
     "/QR-View-ZFileo": "qr-view.html",
     "/Privacy-Policy-ZFileo": "privacy.html",
-    "/About-ZFileo": "about.html"
+    "/About-ZFileo": "about.html",
+    "/account/Dashboard-ZFileo": "account/dashboard.html",
+    "/account/Login-ZFileo": "account/login.html",
+    "/account/Signup-ZFileo": "account/signup.html",
+    "/Video-Audio-Downloader": "linkDownloader.html"
 
 };
 
@@ -561,6 +606,14 @@ app.use(
     dashboardRoutes
 );
 
+// =====================================================
+// DATABASE SYNC ROUTES
+// =====================================================
+
+app.use(
+    "/api/sync",
+    syncRoutes
+);
 
 // =====================================================
 // HEALTH CHECK

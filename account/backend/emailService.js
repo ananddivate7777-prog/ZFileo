@@ -35,7 +35,7 @@ async function sendWelcomeEmail({ fullName, email }) {
                         max-width:600px;margin:auto;
                         padding:30px;color:#333;">
 
-                <h1 style="color:#5b5cf0;">ZFILEO</h1>
+                <h1 style="color: #5b5cf0;">Z</span>FILEO</h1>
 
                 <h2>Welcome to ZFileo!</h2>
 
