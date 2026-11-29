@@ -1,3 +1,4 @@
+
 // =====================================================
 // ZFileo - CONVERSION HISTORY MODEL
 // TURSO / LOCAL SQLITE (SHARED DATABASE)
@@ -123,7 +124,7 @@ async function getFailedConversions(userId) {
 
 async function getFilesProcessed(userId) {
     const row = await get(
-        `SELECT COALESCE(SUM(file_size), 0) AS total
+        `SELECT COUNT(*) AS total
          FROM conversion_history
          WHERE user_id = ?
          AND status = 'success'`,
@@ -163,9 +164,7 @@ async function getDashboardStats(userId) {
             COUNT(*) AS totalConversions,
             SUM(CASE WHEN status = 'success' THEN 1 ELSE 0 END) AS successfulConversions,
             SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failedConversions,
-            COALESCE(SUM(
-                CASE WHEN status = 'success' THEN file_size ELSE 0 END
-            ), 0) AS filesProcessed
+            SUM(CASE WHEN status = 'success' THEN 1 ELSE 0 END) AS filesProcessed
          FROM conversion_history
          WHERE user_id = ?`,
         [userId]
