@@ -1217,19 +1217,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "flex";
 
 
-        let fullUrl =
-            previewUrl;
-
-
-        if (
-            !fullUrl.startsWith("http")
-        ) {
-
-            fullUrl =
-                window.location.origin +
-                fullUrl;
-
-        }
+        const fullUrl = window.backendUrl(previewUrl);
 
 
         const image =
@@ -1396,10 +1384,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        const fullUrl =
-            url.startsWith("http")
-                ? url
-                : window.location.origin + url;
+        const fullUrl = window.backendUrl(url);
 
 
         const originalHTML =
