@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -17,34 +18,39 @@ const rateLimit =
 
 
 // =====================================================
-// PROJECT MODULES
+// PROJECT MODULES - STARTUP DIAGNOSTICS
 // =====================================================
 
-const authRoutes =
-    require("./account/backend/authRoutes");
+console.log("CHECK 1: authRoutes");
+const authRoutes = require("./account/backend/authRoutes");
 
-const dashboardRoutes =
-    require("./account/backend/dashboardRoutes");
+console.log("CHECK 2: dashboardRoutes");
+const dashboardRoutes = require("./account/backend/dashboardRoutes");
 
-const syncRoutes =
-    require("./account/backend/syncRoutes");
+console.log("CHECK 3: syncRoutes");
+const syncRoutes = require("./account/backend/syncRoutes");
 
 // Current Google-only userModel directly uses
 // the existing ZFileo SQLite database.
+
+console.log("CHECK 4: userModel");
 require("./account/backend/userModel");
 
-const converterRoutes =
-    require("./routes/converterRoutes");
+console.log("CHECK 5: converterRoutes");
+const converterRoutes = require("./routes/converterRoutes");
 
-const googleDriveRoutes =
-    require("./routes/googleDriveRoutes");
+console.log("CHECK 6: googleDriveRoutes");
+const googleDriveRoutes = require("./routes/googleDriveRoutes");
 
-const dropboxRoutes =
-    require("./routes/dropboxRoutes");
+console.log("CHECK 7: dropboxRoutes");
+const dropboxRoutes = require("./routes/dropboxRoutes");
 
+console.log("CHECK 8: fileManager");
 const {
     getFilePath
 } = require("./utils/fileManager");
+
+console.log("CHECK 9: ALL PROJECT MODULES LOADED");
 
 
 // =====================================================
@@ -60,11 +66,17 @@ const isProduction =
     process.env.NODE_ENV === "production";
 
 
+console.log("CHECK 10: tempCleanup");
 const { startCleanupScheduler, markDownloaded } = require("./utils/tempCleanup");
 
+console.log("CHECK 11: security module");
 const initializeSecurity = require("./security/security");
 
+console.log("CHECK 12: initializeSecurity");
 initializeSecurity(app);
+
+console.log("CHECK 13: SECURITY INITIALIZED");
+
 
 // ==========================================
 // BLOCK FILE SOURCE TEST - ALL URL VARIATIONS
