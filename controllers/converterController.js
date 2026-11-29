@@ -3285,15 +3285,19 @@ exports.generateQR = async (req, res) => {
         // ---------------------------------------------
         // START PYTHON
         // ---------------------------------------------
+const pythonCommand =
+    process.platform === "win32"
+        ? "py"
+        : "python3";
 
-        const qrProcess =
-            spawn(
-                "py",
-                [
-                    qrPythonPath,
-                    outputFile
-                ]
-            );
+const qrProcess =
+    spawn(
+        pythonCommand,
+        [
+            qrPythonPath,
+            outputFile
+        ]
+    );
 
         let pythonOutput = "";
         let pythonError = "";
