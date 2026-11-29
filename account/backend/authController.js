@@ -1,4 +1,4 @@
-// =====================================================
+﻿// =====================================================
 // ZFileo - AUTH CONTROLLER
 // GOOGLE AUTHENTICATION ONLY
 // =====================================================
@@ -41,6 +41,8 @@ const GOOGLE_CLIENT_SECRET =
 const GOOGLE_REDIRECT_URI =
     process.env.GOOGLE_REDIRECT_URI ||
     "http://localhost:3000/api/auth/google/callback";
+
+const FRONTEND_URL = "https://zfileo.com";
 
 const {
     sendWelcomeEmail
@@ -96,7 +98,7 @@ async function googleLoginStart(
 
 
             return res.redirect(
-                "/account/login.html?google=failed"
+                `${FRONTEND_URL}/account/login.html?google=failed`
             );
         }
 
@@ -199,7 +201,7 @@ async function googleLoginStart(
 
 
         return res.redirect(
-            "/account/login.html?google=failed"
+            `${FRONTEND_URL}/account/login.html?google=failed`
         );
     }
 }
@@ -287,7 +289,7 @@ async function googleLoginCallback(
             return res.redirect(
                 source === "signup"
                     ? "/account/signup.html?google=failed"
-                    : "/account/login.html?google=failed"
+                    : `${FRONTEND_URL}/account/login.html?google=failed`
             );
         }
 
@@ -612,13 +614,13 @@ if (accountCreated) {
         if (accountCreated) {
 
             return res.redirect(
-                "/account/dashboard.html?google=created"
+                `${FRONTEND_URL}/account/dashboard.html?google=created`
             );
         }
 
 
         return res.redirect(
-            "/account/dashboard.html?google=welcome"
+            `${FRONTEND_URL}/account/dashboard.html?google=welcome`
         );
 
 
@@ -631,7 +633,7 @@ if (accountCreated) {
 
 
         return res.redirect(
-            "/account/login.html?google=failed"
+            `${FRONTEND_URL}/account/login.html?google=failed`
         );
     }
 }
