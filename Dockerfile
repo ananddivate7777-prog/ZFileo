@@ -20,6 +20,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 
 COPY package*.json ./
 RUN npm ci
+RUN npm rebuild sqlite3 --build-from-source
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
