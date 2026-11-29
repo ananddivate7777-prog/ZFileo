@@ -338,8 +338,7 @@ if (googleSignup) {
         "click",
         () => {
 
-            window.location.href =
-                "/api/auth/google";
+            window.location.href = window.apiUrl("/api/auth/google");
         }
     );
 }
