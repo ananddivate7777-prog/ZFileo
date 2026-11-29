@@ -1174,10 +1174,7 @@ function openPreview(
 
 
     const fullUrl =
-        previewUrl.startsWith("http")
-            ? previewUrl
-            : window.location.origin +
-              previewUrl;
+        window.backendUrl(previewUrl);
 
 
     // =============================================
@@ -1378,10 +1375,7 @@ async function downloadConvertedFile(
 
 
     const fullUrl =
-        url.startsWith("http")
-            ? url
-            : window.location.origin +
-              url;
+        window.backendUrl(url);
 
 
     // =============================================

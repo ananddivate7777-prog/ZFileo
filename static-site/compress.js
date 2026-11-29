@@ -797,10 +797,7 @@ function openPreview(
 
 
     const fullUrl =
-        previewUrl.startsWith("http")
-            ? previewUrl
-            : window.location.origin +
-              previewUrl;
+        window.backendUrl(previewUrl);
 
 
     console.log(
@@ -1007,10 +1004,7 @@ async function downloadFile(
 
 
     const fullUrl =
-        url.startsWith("http")
-            ? url
-            : window.location.origin +
-              url;
+        window.backendUrl(url);
 
 
     console.log(

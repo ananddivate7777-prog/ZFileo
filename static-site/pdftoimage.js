@@ -1138,10 +1138,7 @@ function renderPreviewPage() {
 
 
     const fullUrl =
-        imageUrl.startsWith("http")
-            ? imageUrl
-            : window.location.origin +
-              imageUrl;
+        window.backendUrl(imageUrl);
 
 
     // =============================================
@@ -1421,10 +1418,7 @@ function openPreview(
 
 
             const fullUrl =
-                url.startsWith("http")
-                    ? url
-                    : window.location.origin +
-                      url;
+                window.backendUrl(url);
 
 
             console.log(

@@ -943,10 +943,7 @@ function openPreview(
     // =================================================
 
     const fullUrl =
-        downloadUrl.startsWith("http")
-            ? downloadUrl
-            : window.location.origin +
-              downloadUrl;
+        window.backendUrl(downloadUrl);
 
 
     modal.style.display =
@@ -1064,10 +1061,7 @@ async function downloadPreviewFile(
 ) {
 
     const fullUrl =
-        url.startsWith("http")
-            ? url
-            : window.location.origin +
-              url;
+        window.backendUrl(url);
 
 
     const response =
@@ -1196,10 +1190,7 @@ async function downloadFile(
 
 
     const fullUrl =
-        url.startsWith("http")
-            ? url
-            : window.location.origin +
-              url;
+        window.backendUrl(url);
 
 
     console.log(

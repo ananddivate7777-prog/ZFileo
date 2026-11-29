@@ -1363,8 +1363,7 @@ fileName = `ZFileo_${fileName}`;
         ) {
 
             fullUrl =
-                window.location.origin +
-                fullUrl;
+                window.backendUrl(fullUrl);
 
         }
 
@@ -1529,9 +1528,7 @@ fileName = `ZFileo_${fileName}`;
 
 
         const fullUrl =
-            url.startsWith("http")
-                ? url
-                : window.location.origin + url;
+            window.backendUrl(url);
 
 
         const originalHTML =

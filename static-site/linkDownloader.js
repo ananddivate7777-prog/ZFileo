@@ -836,8 +836,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ) {
 
             fullUrl =
-                window.location.origin +
-                fullUrl;
+                window.backendUrl(fullUrl);
 
         }
 
@@ -1154,10 +1153,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // =================================================
 
         const fullUrl =
-            url.startsWith("http")
-                ? url
-                : window.location.origin +
-                  url;
+            window.backendUrl(url);
 
 
         // =================================================
