@@ -13,16 +13,19 @@
         return API_BASE + (path.startsWith("/") ? path : "/" + path);
     };
 
-    // Convert relative backend URLs to API domain
     const originalFetch = window.fetch.bind(window);
 
-    window.fetch = (resource, options) => {
+    window.fetch = (resource, options = {}) => {
         if (typeof resource === "string" && (
             resource.startsWith("/api/") ||
             resource.startsWith("/download/") ||
             resource.startsWith("/preview/")
         )) {
             resource = API_BASE + resource;
+            options = {
+                ...options,
+                credentials: "include"
+            };
         }
 
         return originalFetch(resource, options);
