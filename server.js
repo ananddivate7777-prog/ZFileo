@@ -7,6 +7,7 @@ const SQLiteStore = require("connect-sqlite3")(session);
 const helmet = require("helmet");
 const rateLimitPackage = require("express-rate-limit");
 const path = require("path");
+const cors = require("cors");
 
 // =====================================================
 // RATE LIMIT COMPATIBILITY
@@ -58,6 +59,11 @@ console.log("CHECK 9: ALL PROJECT MODULES LOADED");
 // =====================================================
 
 const app = express();
+
+app.use(cors({
+    origin: "https://zfileo.com",
+    credentials: true
+}));
 
 const PORT =
     process.env.PORT || 3000;
