@@ -1,160 +1,185 @@
+
 const PDFDocument = require("pdfkit");
+const sharp = require("sharp");
 const fs = require("fs");
 const path = require("path");
 
-function imageToPdf(files, outputPath) {
-    return new Promise((resolve, reject) => {
-        let doc = null;
+async function imageToPdf(files, outputPath) {
 
-        try {
-            // ==========================================
-            // CHECK FILES
-            // ==========================================
+    // ==========================================
+    // CHECK FILES
+    // ==========================================
 
-            if (!files || files.length === 0) {
-                return reject(
-                    new Error("No image files provided.")
-                );
-            }
+    if (!files || files.length === 0) {
+        throw new Error("No image files provided.");
+    }
 
-            if (!outputPath) {
-                return reject(
-                    new Error("Output path is required.")
-                );
-            }
+    if (!outputPath) {
+        throw new Error("Output path is required.");
+    }
 
-            // ==========================================
-            // READ ALL IMAGES FIRST
-            // ==========================================
+    // ==========================================
+    // READ AND PREPARE ALL IMAGES
+    // ==========================================
 
-            const images = [];
+    const images = [];
 
-            for (const file of files) {
-                if (!file || !file.path) {
-                    throw new Error(
-                        "Invalid image file path."
-                    );
-                }
+    for (const file of files) {
 
-                const inputPath = path.resolve(file.path);
+        if (!file || !file.path) {
+            throw new Error("Invalid image file path.");
+        }
 
-                if (!fs.existsSync(inputPath)) {
-                    throw new Error(
-                        `Image file not found: ${inputPath}`
-                    );
-                }
+        const inputPath = path.resolve(file.path);
 
-                const image = {
-                    path: inputPath
-                };
+        if (!fs.existsSync(inputPath)) {
+            throw new Error(
+                `Image file not found: ${inputPath}`
+            );
+        }
 
-                images.push(image);
-            }
+        // --------------------------------------
+        // DETECT IMAGE FORMAT
+        // --------------------------------------
 
-            // ==========================================
-            // GET IMAGE DIMENSIONS
-            // ==========================================
+        const metadata = await sharp(inputPath).metadata();
 
-            for (const item of images) {
-                const tempDoc = new PDFDocument({
-                    autoFirstPage: false
-                });
+        let imageSource = inputPath;
 
-                const image =
-                    tempDoc.openImage(item.path);
+        // --------------------------------------
+        // CONVERT WEBP TO PNG BUFFER
+        // --------------------------------------
 
-                item.width = Number(image.width);
-                item.height = Number(image.height);
-
-                if (
-                    !Number.isFinite(item.width) ||
-                    !Number.isFinite(item.height) ||
-                    item.width <= 0 ||
-                    item.height <= 0
-                ) {
-                    throw new Error(
-                        `Invalid image dimensions: ${item.path}`
-                    );
-                }
-
-                item.orientation =
-                    item.width >= item.height
-                        ? "landscape"
-                        : "portrait";
-
-                // Store the image object so we don't need
-                // to open it again later.
-                item.image = image;
-
-                tempDoc.end();
-            }
-
-            // ==========================================
-            // DETERMINE MAJORITY ORIENTATION
-            // ==========================================
-
-            let landscapeCount = 0;
-            let portraitCount = 0;
-
-            for (const item of images) {
-                if (item.orientation === "landscape") {
-                    landscapeCount++;
-                } else {
-                    portraitCount++;
-                }
-            }
-
-            let finalOrientation;
-
-            if (landscapeCount > portraitCount) {
-                finalOrientation = "landscape";
-            } else if (portraitCount > landscapeCount) {
-                finalOrientation = "portrait";
-            } else {
-                // Tie:
-                // Use the first image's orientation.
-                finalOrientation = images[0].orientation;
-            }
+        if (metadata.format === "webp") {
 
             console.log(
-                "Image orientation analysis:",
-                {
-                    landscape: landscapeCount,
-                    portrait: portraitCount,
-                    selected: finalOrientation
-                }
+                "Converting WEBP image to PNG buffer:",
+                inputPath
             );
 
-            // ==========================================
-            // PDF PAGE SIZE
-            // ==========================================
-            //
-            // A4 dimensions in PDF points:
-            //
-            // Portrait  = 595.28 x 841.89
-            // Landscape = 841.89 x 595.28
-            //
-            // Every page will use exactly the same
-            // dimensions.
-            // ==========================================
+            imageSource = await sharp(inputPath)
+                .png()
+                .toBuffer();
+        }
 
-            const A4_PORTRAIT_WIDTH = 595.28;
-            const A4_PORTRAIT_HEIGHT = 841.89;
+        // --------------------------------------
+        // GET IMAGE DIMENSIONS USING PDFKIT
+        // --------------------------------------
 
-            let pageWidth;
-            let pageHeight;
+        const tempDoc = new PDFDocument({
+            autoFirstPage: false
+        });
 
-            if (finalOrientation === "landscape") {
-                pageWidth = A4_PORTRAIT_HEIGHT;
-                pageHeight = A4_PORTRAIT_WIDTH;
-            } else {
-                pageWidth = A4_PORTRAIT_WIDTH;
-                pageHeight = A4_PORTRAIT_HEIGHT;
-            }
+        let image;
 
-            // ==========================================
-            // CREATE PDF
-            // ==========================================
+        try {
+            image = tempDoc.openImage(imageSource);
+        } finally {
+            tempDoc.end();
+        }
+
+        const width = Number(image.width);
+        const height = Number(image.height);
+
+        if (
+            !Number.isFinite(width) ||
+            !Number.isFinite(height) ||
+            width <= 0 ||
+            height <= 0
+        ) {
+            throw new Error(
+                `Invalid image dimensions: ${inputPath}`
+            );
+        }
+
+        images.push({
+            path: inputPath,
+            source: imageSource,
+            width,
+            height,
+            orientation:
+                width >= height
+                    ? "landscape"
+                    : "portrait"
+        });
+    }
+
+    // ==========================================
+    // DETERMINE MAJORITY ORIENTATION
+    // ==========================================
+
+    let landscapeCount = 0;
+    let portraitCount = 0;
+
+    for (const item of images) {
+
+        if (item.orientation === "landscape") {
+            landscapeCount++;
+        } else {
+            portraitCount++;
+        }
+    }
+
+    let finalOrientation;
+
+    if (landscapeCount > portraitCount) {
+        finalOrientation = "landscape";
+
+    } else if (portraitCount > landscapeCount) {
+        finalOrientation = "portrait";
+
+    } else {
+        finalOrientation = images[0].orientation;
+    }
+
+    console.log(
+        "Image orientation analysis:",
+        {
+            landscape: landscapeCount,
+            portrait: portraitCount,
+            selected: finalOrientation
+        }
+    );
+
+    // ==========================================
+    // PDF PAGE SIZE
+    // ==========================================
+
+    const A4_PORTRAIT_WIDTH = 595.28;
+    const A4_PORTRAIT_HEIGHT = 841.89;
+
+    let pageWidth;
+    let pageHeight;
+
+    if (finalOrientation === "landscape") {
+
+        pageWidth = A4_PORTRAIT_HEIGHT;
+        pageHeight = A4_PORTRAIT_WIDTH;
+
+    } else {
+
+        pageWidth = A4_PORTRAIT_WIDTH;
+        pageHeight = A4_PORTRAIT_HEIGHT;
+    }
+
+    // ==========================================
+    // CREATE PDF
+    // ==========================================
+
+    return new Promise((resolve, reject) => {
+
+        let doc = null;
+        let settled = false;
+
+        const fail = (error) => {
+
+            if (settled) return;
+
+            settled = true;
+            reject(error);
+        };
+
+        try {
 
             doc = new PDFDocument({
                 autoFirstPage: false,
@@ -162,29 +187,33 @@ function imageToPdf(files, outputPath) {
                 compress: true
             });
 
-            const stream =
-                fs.createWriteStream(
-                    path.resolve(outputPath)
-                );
+            const stream = fs.createWriteStream(
+                path.resolve(outputPath)
+            );
 
             stream.on("finish", () => {
+
+                if (settled) return;
+
+                settled = true;
                 resolve(outputPath);
             });
 
-            stream.on("error", reject);
+            stream.on("error", fail);
 
-            doc.on("error", reject);
+            doc.on("error", fail);
 
             doc.pipe(stream);
 
-            // ==========================================
+            // ==================================
             // ADD EACH IMAGE
-            // ==========================================
+            // ==================================
 
             for (const item of images) {
-                // --------------------------------------
+
+                // ----------------------------------
                 // NEW SAME-SIZE PAGE
-                // --------------------------------------
+                // ----------------------------------
 
                 doc.addPage({
                     size: [
@@ -194,9 +223,9 @@ function imageToPdf(files, outputPath) {
                     margin: 0
                 });
 
-                // --------------------------------------
+                // ----------------------------------
                 // CALCULATE IMAGE SCALE
-                // --------------------------------------
+                // ----------------------------------
 
                 const imageRatio =
                     item.width / item.height;
@@ -207,23 +236,20 @@ function imageToPdf(files, outputPath) {
                 let drawWidth;
                 let drawHeight;
 
-                // Image is wider relative to the page.
                 if (imageRatio > pageRatio) {
-                    drawWidth = pageWidth;
 
-                    drawHeight =
-                        pageWidth / imageRatio;
+                    drawWidth = pageWidth;
+                    drawHeight = pageWidth / imageRatio;
 
                 } else {
-                    drawHeight = pageHeight;
 
-                    drawWidth =
-                        pageHeight * imageRatio;
+                    drawHeight = pageHeight;
+                    drawWidth = pageHeight * imageRatio;
                 }
 
-                // --------------------------------------
+                // ----------------------------------
                 // CENTER IMAGE
-                // --------------------------------------
+                // ----------------------------------
 
                 const x =
                     (pageWidth - drawWidth) / 2;
@@ -231,18 +257,12 @@ function imageToPdf(files, outputPath) {
                 const y =
                     (pageHeight - drawHeight) / 2;
 
-                // --------------------------------------
+                // ----------------------------------
                 // DRAW IMAGE
-                // --------------------------------------
-                //
-                // Aspect ratio is preserved.
-                // No crop.
-                // No distortion.
-                // No stretching.
-                // --------------------------------------
+                // ----------------------------------
 
                 doc.image(
-                    item.path,
+                    item.source,
                     x,
                     y,
                     {
@@ -252,14 +272,15 @@ function imageToPdf(files, outputPath) {
                 );
             }
 
-            // ==========================================
+            // ==================================
             // FINISH PDF
-            // ==========================================
+            // ==================================
 
             doc.end();
 
         } catch (error) {
-            reject(error);
+
+            fail(error);
         }
     });
 }
