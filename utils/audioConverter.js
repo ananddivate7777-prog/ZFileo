@@ -11,13 +11,7 @@ const path = require("path");
 // FFMPEG PATH
 // =====================================================
 
-// Agar FFmpeg PATH environment variable mein hai
-// to sirf "ffmpeg" kaafi hai.
-//
-// Agar custom FFmpeg path use kar raha hai,
-// to yahan full path de sakta hai.
-
-const FFMPEG_COMMAND = String.raw`C:\Users\Anand Divate\Documents\Converter\ffmpeg-9.0.1-essentials_build\ffmpeg-9.0.1-essentials_build\bin\ffmpeg.exe`;
+const FFMPEG_COMMAND = process.env.FFMPEG_PATH || "ffmpeg";
 
 
 // =====================================================

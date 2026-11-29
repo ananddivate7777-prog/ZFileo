@@ -19,8 +19,7 @@ const ytDlpPath =
 // FFMPEG PATH
 // =====================================================
 
-const ffmpegPath =
-    "C:\\Users\\Anand Divate\\Documents\\Converter\\ffmpeg-9.0.1-essentials_build\\ffmpeg-9.0.1-essentials_build\\bin\\ffmpeg.exe";
+const ffmpegPath = process.env.FFMPEG_PATH || "ffmpeg";
 
 
 // =====================================================
