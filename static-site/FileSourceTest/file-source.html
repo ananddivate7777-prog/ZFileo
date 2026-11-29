@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ZFileo File Source Test</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
+
+    <!-- File Source CSS -->
+    <link
+        rel="stylesheet"
+        href="file-source.css"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="file-source-test">
+
+        <h1>ZFileo File Source</h1>
+
+        <p>
+            Test the ZFileo file source selector.
+        </p>
+
+
+        <!-- Existing file input -->
+
+        <input
+            type="file"
+            id="fileInput"
+            hidden
+        >
+
+
+        <!-- Existing choose button -->
+
+        <button
+            id="chooseBtn"
+            type="button"
+        >
+
+            <i class="fa-solid fa-folder-open"></i>
+
+            Choose File
+
+        </button>
+
+
+        <!-- Test selected file -->
+
+        <div
+            id="selectedFile"
+            class="selected-file"
+        ></div>
+
+    </main>
+
+
+    <!-- File Source JS -->
+
+    <script src="file-source.js"></script>
+
+
+    <!-- Test Script -->
+
+    <script>
+
+        const fileInput =
+            document.getElementById("fileInput");
+
+        const selectedFile =
+            document.getElementById("selectedFile");
+
+
+        fileInput.addEventListener(
+            "change",
+            () => {
+
+                if (!fileInput.files.length) {
+
+                    return;
+
+                }
+
+
+                selectedFile.textContent =
+                    fileInput.files[0].name;
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
