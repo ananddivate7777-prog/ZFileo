@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="/api-config.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title class="notranslate">Privacy Policy - ZFileo</title>
+
+<!-- ZFILEO SEO -->
+<meta name="description" content="Read the ZFileo Privacy Policy to understand how information, uploaded files, account details and technical data may be collected, processed, stored and protected when using our online file tools.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="ZFileo">
+<meta name="theme-color" content="#5b5cf0">
+<link rel="canonical" href="https://zfileo.com/Privacy-Policy-ZFileo">
+
+<!-- OPEN GRAPH -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZFileo">
+<meta property="og:title" content="Privacy Policy - ZFileo">
+<meta property="og:description" content="Learn how ZFileo handles information, uploaded files, account data, cookies, third-party services and data retention.">
+<meta property="og:url" content="https://zfileo.com/Privacy-Policy-ZFileo">
+
+<!-- TWITTER -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Privacy Policy - ZFileo">
+<meta name="twitter:description" content="Understand ZFileo's approach to information handling, file processing, privacy and data protection.">
+
+<link rel="icon" type="image/png" href="/favicon.png"/>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+
+<style>
+
+/* =========================================================
+   PRIVACY POLICY - PAGE SPECIFIC CSS
+   All styles are scoped to .privacy-page
+   Navbar and footer styles are NOT modified.
+   ========================================================= */
+
+.privacy-page {
+    width: 92%;
+    max-width: 1050px;
+    margin: 55px auto 80px;
+    color: #222;
+    line-height: 1.75;
+    font-size: 16px;
+}
+
+.privacy-page *,
+.privacy-page *::before,
+.privacy-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   PAGE HEADER
+   ========================= */
+
+.privacy-page .privacy-header {
+    text-align: center;
+    padding: 10px 0 42px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.privacy-page .privacy-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #5b5cf0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.privacy-page .privacy-header h1 {
+    margin: 0 0 15px;
+    font-size: 42px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #171717;
+}
+
+.privacy-page .privacy-header p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #666;
+    font-size: 17px;
+}
+
+
+/* =========================
+   INTRODUCTION
+   ========================= */
+
+.privacy-page .privacy-intro {
+    padding: 40px 0 35px;
+}
+
+.privacy-page .privacy-intro p {
+    margin: 0 0 17px;
+    color: #4f4f4f;
+}
+
+.privacy-page .privacy-intro p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   CONTENT SECTIONS
+   ========================= */
+
+.privacy-page .privacy-section {
+    padding: 34px 0;
+    border-top: 1px solid #e7e7e7;
+}
+
+.privacy-page .privacy-section h2 {
+    margin: 0 0 15px;
+    color: #171717;
+    font-size: 26px;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+.privacy-page .privacy-section h3 {
+    margin: 25px 0 8px;
+    color: #252525;
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 650;
+}
+
+.privacy-page .privacy-section p {
+    margin: 0 0 15px;
+    color: #505050;
+}
+
+.privacy-page .privacy-section p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   LISTS
+   ========================= */
+
+.privacy-page .privacy-list {
+    margin: 15px 0 0;
+    padding-left: 23px;
+}
+
+.privacy-page .privacy-list li {
+    margin-bottom: 10px;
+    color: #505050;
+    padding-left: 4px;
+}
+
+.privacy-page .privacy-list li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   SIMPLE INFORMATION ROWS
+   ========================= */
+
+.privacy-page .privacy-points {
+    margin-top: 20px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.privacy-page .privacy-point {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 30px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.privacy-page .privacy-point strong {
+    color: #222;
+    font-size: 16px;
+}
+
+.privacy-page .privacy-point span {
+    color: #555;
+}
+
+
+/* =========================
+   HIGHLIGHT
+   ========================= */
+
+.privacy-page .privacy-highlight {
+    margin: 22px 0;
+    padding: 18px 20px;
+    border-left: 4px solid #5b5cf0;
+    background: #f7f7ff;
+    color: #444;
+}
+
+.privacy-page .privacy-highlight strong {
+    color: #333;
+}
+
+
+/* =========================
+   CONTACT SECTION
+   ========================= */
+
+.privacy-page .privacy-contact {
+    margin-top: 10px;
+    padding: 30px 0 0;
+    border-top: 1px solid #e5e5e5;
+}
+
+.privacy-page .privacy-contact h2 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    color: #171717;
+}
+
+.privacy-page .privacy-contact p {
+    margin: 0;
+    color: #555;
+}
+
+
+/* =========================
+   LAST UPDATED
+   ========================= */
+
+.privacy-page .privacy-updated {
+    margin-top: 42px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 700px) {
+
+    .privacy-page {
+        width: 90%;
+        margin: 35px auto 60px;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .privacy-page .privacy-header {
+        padding-bottom: 32px;
+    }
+
+    .privacy-page .privacy-header h1 {
+        font-size: 32px;
+    }
+
+    .privacy-page .privacy-header p {
+        font-size: 15px;
+    }
+
+    .privacy-page .privacy-intro {
+        padding: 30px 0;
+    }
+
+    .privacy-page .privacy-section {
+        padding: 28px 0;
+    }
+
+    .privacy-page .privacy-section h2 {
+        font-size: 23px;
+    }
+
+    .privacy-page .privacy-section h3 {
+        font-size: 18px;
+    }
+
+    .privacy-page .privacy-point {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 17px 0;
+    }
+
+    .privacy-page .privacy-highlight {
+        padding: 15px 16px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+     EXACT REFERENCE STRUCTURE
+     ========================================================= -->
+
+<nav class="navbar">
+
+  <div class="logo-z">
+    <img src="logo.png">
+    <a href="index.html" class="nav-links">
+    <span class="notranslate"><span style="color: #5b5cf0;">Z</span>FILEO</span>
+    </a>   
+    </div>
+
+  <ul class="nav-links">
+
+    <!-- PDF TOOLS -->
+
+    <li class="dropdown">
+
+      <a href="#">
+        PDF Tools
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+
+      <div class="dropdown-menu">
+
+        <a href="merge.html">Merge PDF</a>
+        <a href="compress.html">Compress PDF</a>
+        <a href="pdfToImages.html">Split PDF</a>
+        <a href="pdfToPpt.html">PDF to PPT</a>
+        <a href="pptToPdf.html">PPT to PDF</a>
+
+      </div>
+
+    </li>
+
+
+    <!-- IMAGE TOOLS -->
+
+    <li class="dropdown">
+
+      <a href="#">
+        Image Tools
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+
+      <div class="dropdown-menu">
+
+        <a href="ImageToPdf.html">Image to PDF</a>
+        <a href="imageConverter.html">Image Converter</a>
+        <a href="compress.html">Image Compressor</a>
+        <a href="imageResizer.js">Image Resizer</a>
+
+        <a href="imageConverter.html?format=jpg">JPG Converter</a>
+        <a href="imageConverter.html?format=jpeg">JPEG Converter</a>
+        <a href="imageConverter.html?format=png">PNG Converter</a>
+        <a href="imageConverter.html?format=webp">WebP Converter</a>
+        <a href="imageConverter.html?format=gif">GIF Converter</a>
+        <a href="imageConverter.html?format=tiff">TIFF Converter</a>
+        <a href="imageConverter.html?format=avif">AVIF Converter</a>
+
+      </div>
+
+    </li>
+
+
+    <!-- VIDEO TOOLS -->
+
+    <li class="dropdown">
+
+      <a href="#">
+        Video Tools
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+
+      <div class="dropdown-menu">
+
+        <div>
+
+          <a href="VideoToAudio.html">Video to Audio</a>
+          <a href="VideoConverter.html">Video Converter</a>
+          <a href="videoConverter.html?format=mp4">MP4 Converter</a>
+          <a href="videoConverter.html?format=mkv">MKV Converter</a>
+          <a href="videoConverter.html?format=webm">WebM Converter</a>
+          <a href="videoConverter.html?format=avi">AVI Converter</a>
+
+        </div>
+
+        <div>
+
+          <a href="videoConverter.html?format=mov">MOV Converter</a>
+          <a href="videoConverter.html?format=wmv">WMV Converter</a>
+          <a href="videoConverter.html?format=flv">FLV Converter</a>
+          <a href="videoConverter.html?format=mpeg">MPEG Converter</a>
+          <a href="videoConverter.html?format=mpg">MPG Converter</a>
+          <a href="videoConverter.html?format=m4v">M4V Converter</a>
+
+        </div>
+
+        <div>
+
+           <a href="videoConverter.html?format=y4m">Y4M Converter</a>
+          <a href="videoConverter.html?format=nut">NUT Converter</a>
+          <a href="videoConverter.html?format=ts">TS Converter</a>
+          <a href="videoConverter.html?format=m2ts">M2TS Converter</a>
+          <a href="videoConverter.html?format=mts">MTS Converter</a>
+          <a href="videoConverter.html?format=vob">VOB Converter</a>
+
+        </div>
+
+        <div>
+
+          <a href="videoConverter.html?format=ogv">OGV Converter</a>
+          <a href="videoConverter.html?format=f4v">F4V Converter</a>
+          <a href="videoConverter.html?format=asf">ASF Converter</a>
+          <a href="videoConverter.html?format=m2v">M2V Converter</a>
+          <a href="videoConverter.html?format=ogm">OGM Converter</a>
+          <a href="videoConverter.html?format=gif">GIF Converter</a>
+
+        </div>
+
+        <div>
+
+          <a href="videoConverter.html?format=ivf">IVF Converter</a>
+
+        </div>
+
+      </div>
+
+    </li>
+
+
+    <!-- AUDIO TOOLS -->
+
+    <li class="dropdown">
+
+      <a href="#">
+        Audio Tools
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+
+      <div class="dropdown-menu">
+
+        <a href="AudioConverter.html">Audio Converter</a>
+        <a href="AudioConverter.html?format=mp3">MP3 Converter</a>
+        <a href="AudioConverter.html?format=mpeg">MPEG Converter</a>
+        <a href="AudioConverter.html?format=wav">WAV Converter</a>
+        <a href="AudioConverter.html?format=aac">AAC Converter</a>
+        <a href="AudioConverter.html?format=flac">FLAC Converter</a>
+        <a href="AudioConverter.html?format=ogg">OGG Converter</a>
+        <a href="AudioConverter.html?format=m4a">M4A Converter</a>
+        <a href="AudioConverter.html?format=wma">WMA Converter</a>
+        <a href="AudioConverter.html?format=opus">OPUS Converter</a>
+        <a href="AudioConverter.html?format=aiff">AIFF Converter</a>
+
+      </div>
+
+    </li>
+
+
+    <!-- MORE -->
+
+    <li class="dropdown">
+
+      <a href="#">
+        More
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+
+      <div class="dropdown-menu">
+
+        <a href="QR.html">
+          Generate QR code
+        </a>
+
+      </div>
+
+    </li>
+
+  </ul>
+
+
+  <!-- SEARCH -->
+
+  <button class="search-btn" id="searchBtn" type="button">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <span>Search</span>
+
+  </button>
+
+
+  <div class="search-overlay" id="searchOverlay">
+
+    <div class="search-card">
+
+      <div class="search-header">
+
+        <div class="search-input-wrapper">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search ZFileo tools..."
+            autocomplete="off"
+          >
+
+        </div>
+
+        <button
+          class="search-close"
+          id="searchClose"
+          type="button"
+          aria-label="Close search"
+        >
+
+          <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+      </div>
+
+
+      <div
+        class="search-results"
+        id="searchResults"
+      ></div>
+
+
+      <div
+        class="search-no-results"
+        id="searchNoResults"
+        style="display:none;"
+      >
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <p>No tools found</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div
+    style="
+        display: flex;
+        align-items: center;
+        margin-left: 12px;
+    "
+    id="navbarAuth"
+>
+
+    <!-- LOGGED OUT -->
+
+    <div
+        id="authButtons"
+        style="
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        "
+    >
+
+        <a
+            href="/account/login.html"
+            style="
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 9px 18px;
+                border: 1px solid #5b5cf0;
+                border-radius: 8px;
+                background: transparent;
+                color: #5b5cf0;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            "
+        >
+            Login
+        </a>
+
+
+        <a
+            href="/account/signup.html"
+            style="
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 9px 18px;
+                border: 1px solid #5b5cf0;
+                border-radius: 8px;
+                background: #5b5cf0;
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            "
+        >
+            Sign Up
+        </a>
+
+    </div>
+
+
+    <!-- LOGGED IN -->
+
+    <a
+        href="/account/dashboard.html"
+        id="profileButton"
+        aria-label="Open dashboard"
+        title="Account"
+        style="
+            display: none;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #dedee7;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #171717;
+            text-decoration: none;
+            font-size: 17px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        "
+    >
+        <i class="fa-regular fa-user"></i>
+    </a>
+
+</div>
+
+
+  <button
+    class="mobile-menu-btn"
+    id="mobileMenuBtn"
+  >
+
+    <i class="fa-solid fa-bars"></i>
+
+  </button>
+
+</nav>
+
+
+
+<!-- ================= MOBILE MENU ================= -->
+
+<div
+    class="mobile-menu"
+    id="mobileMenu"
+>
+
+    <div class="mobile-menu-header">
+
+        <span>
+            Tools
+        </span>
+
+        <button id="closeMobileMenu">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+    <a href="index.html">
+       <i class="fa-solid fa-house"></i> Home
+    </a>
+
+        <!-- ================= MOBILE AUTH ================= -->
+
+<div
+    style="
+        display: flex;
+        align-items: center;
+    "
+    id="mobileNavbarAuth"
+>
+
+    <!-- LOGGED OUT -->
+
+    <div
+        id="mobileAuthButtons"
+        style="
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        "
+    >
+
+        <a
+            href="/account/login.html"
+            style="
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 9px 18px;
+                border: 1px solid #5b5cf0;
+                border-radius: 8px;
+                background: transparent;
+                color: #5b5cf0;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            "
+        >
+            Login
+        </a>
+
+
+        <a
+            href="/account/signup.html"
+            style="
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 9px 18px;
+                border: 1px solid #5b5cf0;
+                border-radius: 8px;
+                background: #5b5cf0;
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            "
+        >
+            Sign Up
+        </a>
+
+    </div>
+
+
+    <!-- LOGGED IN -->
+
+    <a
+        href="/account/dashboard.html"
+        id="mobileProfileButton"
+        aria-label="Open dashboard"
+        title="My Account"
+    >
+        <i class="fa-regular fa-user"></i>
+
+        <span>
+            My Account
+        </span>
+    </a>
+
+</div>
+
+
+    <details>
+
+        <summary>
+
+            PDF Tools
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </summary>
+
+
+        <a href="merge.html">
+                    Merge PDF
+                </a>
+
+                <a href="compress.html">
+                    Compress PDF
+                </a>
+
+                <a href="pdfToImages.html">
+                    Split PDF
+                </a>
+
+                <a href="pdfToPpt.html">
+                    PDF to PPT
+                </a>
+
+                <a href="pptToPdf.html">
+                    PPT to PDF
+                </a>
+
+    </details>
+
+
+    <details>
+
+        <summary>
+
+            Image Tools
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </summary>
+
+
+        <a href="ImageToPdf.html">
+                    Image to PDF
+                </a>
+
+                <a href="compress.html">
+                    Image Compressor
+                </a>
+
+                <a href="imageResizer.html">
+                    Image Resizer
+                </a>
+
+                <a href="imageConverter.html?format=jpg">
+                JPG Converter
+            </a>
+
+            <a href="imageConverter.html?format=jpeg">
+                JPEG Converter
+            </a>
+
+            <a href="imageConverter.html?format=png">
+                PNG Converter
+            </a>
+
+            <a href="imageConverter.html?format=webp">
+                WebP Converter
+            </a>
+
+            <a href="imageConverter.html?format=gif">
+                GIF Converter
+            </a>
+
+            <a href="imageConverter.html?format=tiff">
+                TIFF Converter
+            </a>
+
+            <a href="imageConverter.html?format=avif">
+                AVIF Converter
+            </a>
+
+    </details>
+
+    <details>
+
+        <summary>
+
+            Video Tools
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </summary>
+
+                <a href="VideoToAudio.html">
+                    Video to Audio
+                </a>
+
+                <a href="VideoConverter.html">
+                    Video Converter
+                </a>
+
+                <a href="videoConverter.html?format=mp4">
+                    MP4 Converter
+                </a>
+
+                <a href="videoConverter.html?format=mkv">
+                    MKV Converter
+                </a>
+
+                <a href="videoConverter.html?format=webm">
+                    WebM Converter
+                </a>
+
+                <a href="videoConverter.html?format=avi">
+                    AVI Converter
+                </a>
+
+                <a href="videoConverter.html?format=mov">
+                    MOV Converter
+                </a>
+
+                <a href="videoConverter.html?format=wmv">
+                    WMV Converter
+                </a>
+
+                <a href="videoConverter.html?format=flv">
+                    FLV Converter
+                </a>
+
+                <a href="videoConverter.html?format=mpeg">
+                    MPEG Converter
+                </a>
+
+                <a href="videoConverter.html?format=mpg">
+                    MPG Converter
+                </a>
+
+                <a href="videoConverter.html?format=m4v">
+                    M4V Converter
+                </a>
+
+                <a href="videoConverter.html?format=ts">
+                    TS Converter
+                </a>
+
+                <a href="videoConverter.html?format=m2ts">
+                    M2TS Converter
+                </a>
+
+                <a href="videoConverter.html?format=mts">
+                    MTS Converter
+                </a>
+
+                <a href="videoConverter.html?format=vob">
+                    VOB Converter
+                </a>
+
+                <a href="videoConverter.html?format=ogv">
+                    OGV Converter
+                </a>
+
+                <a href="videoConverter.html?format=f4v">
+                    F4V Converter
+                </a>
+
+                <a href="videoConverter.html?format=asf">
+                    ASF Converter
+                </a>
+
+                <a href="videoConverter.html?format=m2v">
+                    M2V Converter
+                </a>
+
+                <a href="videoConverter.html?format=ogm">
+                    OGM Converter
+                </a>
+
+                <a href="videoConverter.html?format=gif">
+                    GIF Converter
+                </a>
+
+                <a href="videoConverter.html?format=ivf">
+                    IVF Converter
+                </a>
+
+                <a href="videoConverter.html?format=y4m">
+                    Y4M Converter
+                </a>
+
+                <a href="videoConverter.html?format=nut">
+                    NUT Converter
+                </a>
+
+    </details>
+
+    <details>
+
+        <summary>
+
+            Audio Tools
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </summary>
+
+        <a href="AudioConverter.html">
+                    Audio Converter
+                </a>
+
+                <a href="AudioConverter.html?format=mp3">
+                MP3 Converter
+            </a>
+
+            <a href="AudioConverter.html?format=mpeg">
+                MPEG Converter
+            </a>
+
+            <a href="AudioConverter.html?format=wav">
+                WAV Converter
+            </a>
+
+            <a href="AudioConverter.html?format=aac">
+                AAC Converter
+            </a>
+
+            <a href="AudioConverter.html?format=flac">
+                FLAC Converter
+            </a>
+
+            <a href="AudioConverter.html?format=ogg">
+                OGG Converter
+            </a>
+
+            <a href="AudioConverter.html?format=m4a">
+                M4A Converter
+            </a>
+
+            <a href="AudioConverter.html?format=wma">
+                WMA Converter
+            </a>
+
+            <a href="AudioConverter.html?format=opus">
+                OPUS Converter
+            </a>
+
+            <a href="AudioConverter.html?format=aiff">
+                AIFF Converter
+            </a>
+
+    </details>
+
+
+    <details>
+
+        <summary>
+
+            More
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </summary>
+
+                <a href="QR.html">
+                    Generate QR code
+                </a>
+
+    </details>
+
+</div>
+
+
+<!-- =========================================================
+     PRIVACY POLICY
+     ========================================================= -->
+
+<main class="privacy-page">
+
+  <header class="privacy-header">
+    <script src="/api-config.js"></script>
+
+    <span class="privacy-label">
+      <span class="notranslate">ZFileo</span> PRIVACY POLICY
+    </span>
+
+    <h1>Privacy Policy</h1>
+
+    <p>
+      This Privacy Policy explains how ZFileo may collect, use,
+      process, store, and disclose information when you use our
+      website, file conversion tools, account features, and related services.
+    </p>
+
+  </header>
+
+
+  <section class="privacy-intro">
+
+    <p>
+      At <span class="notranslate">ZFileo</span>, we recognize that
+      files may contain personal, professional, academic, or confidential
+      information. We aim to handle information responsibly and explain
+      how data may be processed when you use our services.
+    </p>
+
+    <p>
+      This policy describes the information that may be processed,
+      why it may be used, the role of third-party services, and the
+      choices available to you. The information actually processed
+      depends on the features you use and how those features operate.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>1. Information We Collect</h2>
+
+    <p>
+      The information processed by ZFileo depends on how you access
+      and use the website.
+    </p>
+
+    <h3>Files You Submit</h3>
+
+    <p>
+      When you use a file tool, you may select documents, images,
+      videos, audio files, or other supported formats. The selected
+      files and related processing information may be handled as
+      necessary to perform the operation you request.
+    </p>
+
+    <h3>Account Information</h3>
+
+    <p>
+      If you register for an account or use account-related features,
+      we may process information such as your email address, account
+      identifier, authentication-related information, and account
+      preferences, as applicable to the features you use.
+    </p>
+
+    <h3>Technical and Usage Information</h3>
+
+    <p>
+      Our website and service providers may process technical
+      information such as your IP address, browser type, device
+      information, pages visited, approximate location derived from
+      technical data, timestamps, and diagnostic or usage information,
+      where these details are collected by the services in use.
+    </p>
+
+    <h3>Messages and Feedback</h3>
+
+    <p>
+      If you contact us or submit feedback, we may process the
+      information you include, such as your email address and the
+      contents of your message, to respond to your request.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>2. How We Use Information</h2>
+
+    <p>
+      Information may be processed for purposes such as:
+    </p>
+
+    <ul class="privacy-list">
+      <li>Providing the file conversion and utility features you request.</li>
+      <li>Operating account features and maintaining account security.</li>
+      <li>Returning processed files or results to you.</li>
+      <li>Maintaining, troubleshooting, and improving website performance.</li>
+      <li>Detecting abuse, fraud, security incidents, and unauthorized activity.</li>
+      <li>Responding to questions, feedback, and support requests.</li>
+      <li>Measuring service usage or displaying advertisements, where applicable.</li>
+      <li>Meeting applicable legal obligations and protecting legitimate rights.</li>
+    </ul>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>3. Uploaded Files and File Processing</h2>
+
+    <p>
+      <span class="notranslate">ZFileo</span> provides tools for operations such as file conversion,
+      compression, resizing, merging, and other supported tasks.
+      Depending on the particular tool, processing may take place
+      in your browser or on a server.
+    </p>
+
+    <div class="privacy-highlight">
+
+      <strong>Important information about your files:</strong>
+
+      File handling and deletion depend on the implementation of
+      the specific tool. Please do not assume that a file is
+      automatically deleted or never leaves your device unless
+      the relevant tool clearly confirms this behavior.
+
+    </div>
+
+    <p>
+      You should only upload files that you are authorized to use
+      and process. Before uploading confidential or sensitive
+      information, consider whether an online service is appropriate
+      for that file.
+    </p>
+
+    <p>
+      If a tool temporarily stores uploaded files or generated
+      results, the applicable retention and deletion practices
+      should be explained for that tool where relevant.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>4. Cookies and Similar Technologies</h2>
+
+    <p>
+      <span class="notranslate">ZFileo</span> or its service providers may use cookies, session
+      storage, local storage, or similar technologies to support
+      website functionality, maintain preferences, manage sessions,
+      and protect the service.
+    </p>
+
+    <p>
+      Third-party services, including advertising or analytics
+      providers when enabled, may also use cookies or similar
+      technologies to measure activity, prevent abuse, or provide
+      their services.
+    </p>
+
+    <p>
+      You can manage certain cookies and storage technologies
+      through your browser settings. Blocking them may affect
+      some website or account features. Browser settings alone
+      may not control every type of data processing by third parties.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>5. Advertising and Third-Party Services</h2>
+
+    <p>
+      <span class="notranslate">ZFileo</span> may use third-party providers for advertising, hosting,
+      infrastructure, security, analytics, authentication, or other
+      website functions. The providers used may change as the
+      service develops.
+    </p>
+
+    <p>
+      If Google advertising services, including Google AdSense,
+      are enabled, Google and its advertising partners may use
+      cookies, IP addresses, browser information, page URLs, or
+      similar identifiers to deliver and measure advertisements,
+      prevent invalid activity, and personalize advertising where
+      permitted by applicable settings and requirements.
+    </p>
+
+    <p>
+      For more information about how Google uses information on
+      partner websites, please review
+      <a href="https://policies.google.com/technologies/partner-sites"
+         target="_blank" rel="noopener noreferrer">
+        How Google uses information from sites or apps that use its services
+      </a>
+      and
+      <a href="https://support.google.com/adsense/answer/7549925"
+         target="_blank" rel="noopener noreferrer">
+        Google's information about AdSense cookies
+      </a>.
+    </p>
+
+    <p>
+      Third-party providers process information under their own
+      terms and privacy policies. Their practices are not entirely
+      controlled by <span class="notranslate">ZFileo</span>.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>6. When Information May Be Shared</h2>
+
+    <p>
+      Information may be disclosed when reasonably necessary to:
+    </p>
+
+    <ul class="privacy-list">
+      <li>Provide hosting, file processing, authentication, or other requested functionality.</li>
+      <li>Deliver advertisements or measure advertising performance where enabled.</li>
+      <li>Protect the website, users, and services against fraud or security threats.</li>
+      <li>Comply with applicable laws, lawful requests, or legal proceedings.</li>
+      <li>Establish, exercise, or defend legal claims where permitted by law.</li>
+    </ul>
+
+    <p>
+      Information shared with a service provider should be limited
+      to what is reasonably necessary for the relevant purpose,
+      subject to applicable requirements and the provider's role.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>7. Data Security</h2>
+
+    <p>
+      We aim to use reasonable safeguards appropriate to the
+      services we operate to help protect information against
+      unauthorized access, loss, misuse, alteration, or disclosure.
+    </p>
+
+    <p>
+      No website, storage system, or method of electronic
+      transmission can be guaranteed to be completely secure.
+      You should use appropriate care when submitting confidential
+      information to any online service.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>8. Data Retention and Deletion</h2>
+
+    <p>
+      Information should be retained only for as long as reasonably
+      necessary for the purpose for which it was collected, subject
+      to applicable legal, security, and operational requirements.
+    </p>
+
+    <p>
+      Retention periods may differ for uploaded files, generated
+      results, account records, support messages, and technical
+      logs. Actual file-deletion timing depends on the relevant
+      tool's implementation.
+    </p>
+
+    <p>
+      Where account or data deletion options are provided, you
+      may use those options to submit a request. Certain records
+      may need to be retained where required or permitted by law.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>9. Your Choices and Privacy Rights</h2>
+
+    <p>
+      Depending on your location and applicable law, you may have
+      rights to request access to, correction of, deletion of, or
+      information about the processing of your personal data.
+      You may also have the right to withdraw consent where
+      processing is based on consent.
+    </p>
+
+    <p>
+      You can manage certain browser permissions and cookie
+      settings through your browser. Advertising preferences may
+      also be available through the relevant advertising provider.
+    </p>
+
+    <p>
+      To make a privacy-related request, contact us through the
+      contact channel provided on the <span class="notranslate">ZFileo</span> website. We may need
+      to verify your request before taking action.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>10. Children's Privacy</h2>
+
+    <p>
+      <span class="notranslate">ZFileo</span> is not intended to knowingly collect personal
+      information from children in violation of applicable law.
+      If you believe a child has provided personal information
+      inappropriately, please contact us so that we can review
+      the concern and take appropriate steps where necessary.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>11. External Links</h2>
+
+    <p>
+      Our website may link to third-party websites or services.
+      Those services operate independently and may have their
+      own privacy policies, terms, and data-handling practices.
+    </p>
+
+    <p>
+      We encourage you to review the relevant policies before
+      submitting information to an external website.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-section">
+
+    <h2>12. Changes to This Privacy Policy</h2>
+
+    <p>
+      We may update this Privacy Policy to reflect changes to
+      our services, technology, data-handling practices, or
+      applicable legal requirements.
+    </p>
+
+    <p>
+      The revised policy will be published on this page with
+      an updated revision date. Where required by applicable
+      law, we will provide additional notice or seek consent
+      for relevant changes.
+    </p>
+
+  </section>
+
+
+  <section class="privacy-contact">
+
+    <h2>Contact Us</h2>
+
+    <p>
+      If you have questions, concerns, or requests regarding
+      this Privacy Policy or the handling of your information,
+      please contact the <span class="notranslate">ZFileo</span> team through the contact channel
+      provided on our website.
+    </p>
+
+  </section>
+
+
+  <div class="privacy-updated">
+
+    <strong>Last Updated:</strong>
+
+    November 2026
+
+  </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     <span class="notranslate">ZFileo</span> TOOL DIRECTORY
+===================================================== -->
+
+<footer class="ZFileo-footer">
+
+    <!-- ================= TOOL LISTS ================= -->
+
+    <div class="footer-tools">
+
+        <div class="footer-column">
+            <h3>Video Tools</h3>
+            
+      <a href="videoConverter.html?format=mp4">MP4 Converter</a>
+      <a href="videoConverter.html?format=mkv">MKV Converter</a>
+      <a href="videoConverter.html?format=webm">WebM Converter</a>
+      <a href="videoConverter.html?format=mov">MOV Converter</a>
+      <a href="videoConverter.html?format=wmv">WMV Converter</a>
+      <a href="videoConverter.html?format=flv">FLV Converter</a>
+      <a href="videoConverter.html?format=mpeg">MPEG Converter</a>
+      <a href="videoConverter.html?format=mpg">MPG Converter</a>
+      <a href="videoConverter.html?format=m4v">M4V Converter</a>
+      <a href="videoConverter.html?format=mts">MTS Converter</a>
+      <a href="videoConverter.html?format=ogv">OGV Converter</a>
+      <a href="videoConverter.html?format=asf">ASF Converter</a>
+      <a href="videoConverter.html?format=ogm">OGM Converter</a>
+      <a href="videoConverter.html?format=gif">GIF Converter</a>
+      <a href="videoConverter.html?format=ivf">IVF Converter</a>
+      <a href="videoConverter.html?format=y4m">Y4M Converter</a>
+
+        </div>
+
+        <div class="footer-column">
+            <h3>Audio Tools</h3>
+            <a href="AudioConverter.html?format=mp3">MP3 Converter</a>
+      <a href="AudioConverter.html?format=mpeg">MPEG Converter</a>
+      <a href="AudioConverter.html?format=wav">WAV Converter</a>
+      <a href="AudioConverter.html?format=aac">AAC Converter</a>
+      <a href="AudioConverter.html?format=flac">FLAC Converter</a>
+      <a href="AudioConverter.html?format=ogg">OGG Converter</a>
+      <a href="AudioConverter.html?format=m4a">M4A Converter</a>
+      <a href="AudioConverter.html?format=wma">WMA Converter</a>
+      <a href="AudioConverter.html?format=opus">OPUS Converter</a>
+      <a href="AudioConverter.html?format=aiff">AIFF Converter</a>
+
+        </div>
+
+        <div class="footer-column">
+            <h3>Image Tools</h3>
+            
+      <a href="ImageToPdf.html">Image to PDF</a>
+      <a href="compress.html">Image Compressor</a>
+      <a href="imageResizer.html">Image Resizer</a>
+      <a href="imageConverter.html?format=jpg">JPG Converter</a>
+      <a href="imageConverter.html?format=jpeg">JPEG Converter</a>
+      <a href="imageConverter.html?format=png">PNG Converter</a>
+      <a href="imageConverter.html?format=webp">WebP Converter</a>
+      <a href="imageConverter.html?format=gif">GIF Converter</a>
+      <a href="imageConverter.html?format=tiff">TIFF Converter</a>
+      <a href="imageConverter.html?format=avif">AVIF Converter</a>
+
+        </div>
+
+        <div class="footer-column">
+            <h3>PDF Tools</h3>
+            <a href="merge.html">Merge PDF</a>
+      <a href="compress.html">Compress PDF</a>
+      <a href="pdfToImages.html">PDF to Image</a>
+      <a href="pdfToWord.html">PDF to Word</a>
+      <a href="pdfToPpt.html">PDF to PPT</a>
+      <a href="wordToPdf.html">Word to PDF</a>
+      <a href="pptToPdf.html">PPT to PDF</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Document Tools</h3>
+            <a href="pdfToWord.html">PDF to Word</a>
+      <a href="wordToPdf.html">Word to PDF</a>
+      <a href="pdfToPpt.html">PDF to PPT</a>
+      <a href="pptToPdf.html">PPT to PDF</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Other Tools</h3>
+            <a href="qr.html">QR Code Generator</a>
+        </div>
+
+    </div>
+
+
+    <!-- ================= SEPARATE BOTTOM LINKS ================= -->
+
+    <div class="footer-links-social">
+
+        <div class="footer-page-links">
+            <a href="about.html">About Us</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="term.html">Terms</a>
+            <a href="security.html">Security</a>
+        </div>
+
+        <div class="social-page-links">
+            <a href="#" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="#" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+            <a href="#" aria-label="X">
+                <i class="fab fa-x-twitter"></i>
+            </a>
+
+            <a href="#" aria-label="Facebook">
+                <i class="fab fa-facebook"></i>
+            </a>
+
+            <a href="#" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- ================= HR ================= -->
+
+    <div class="footer-line"></div>
+
+
+    <!-- ================= BRAND ================= -->
+
+    <div class="footer-brand-row">
+
+        <a href="index.html" class="footer-logo-link">
+            <img src="logo.png" alt="ZFileo">
+            <span class="notranslate"><span style="color: #5b5cf0;">Z</span>FILEO</span>
+        </a>
+
+        <div class="footer-language">
+
+        <i class="fa-solid fa-globe language-icon"></i>
+
+        <select id="language-select">
+<option value="en" class="notranslate">English</option>
+<option value="es" class="notranslate">Español</option>
+<option value="hi" class="notranslate">हिंदी</option>
+<option value="mr" class="notranslate">मराठी</option>
+<option value="fr" class="notranslate">Français</option>
+<option value="ar" class="notranslate">العربية</option>
+<option value="id" class="notranslate">Bahasa Indonesia</option>
+<option value="vi" class="notranslate">Tiếng Việt</option>
+<option value="zh-CN" class="notranslate">简体中文</option>
+<option value="ja" class="notranslate">日本語</option>
+        </select>
+
+      </div>
+
+    </div>
+
+    
+        <!-- ================= COPYRIGHT ================= -->
+         
+<div class="footer-copyright notranslate">
+    © 2026 ZFileo. All Rights Reserved.
+</div>
+
+
+</footer>
+
+
+<!-- =========================================================
+     GOOGLE TRANSLATE
+     ========================================================= -->
+
+<div
+  id="google_translate_element"
+  style="display:none;"
+></div>
+
+<div id="google_translate_element"></div>
+
+
+<script>
+
+function googleTranslateElementInit() {
+
+  new google.translate.TranslateElement({
+
+    pageLanguage: 'en',
+
+    includedLanguages:
+      'en,es,hi,mr,fr,ar,id,vi,zh-CN,ja',
+
+    autoDisplay: false
+
+  }, 'google_translate_element');
+
+}
+
+</script>
+
+
+<script
+  src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+</script>
+
+
+
+<!-- =========================================================
+     LANGUAGE SCRIPT
+     ========================================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const languageSelect =
+    document.getElementById("language-select");
+
+  if (!languageSelect) return;
+
+
+  const savedLanguage =
+    sessionStorage.getItem("ZFileo-language");
+
+
+  if (savedLanguage) {
+
+    languageSelect.value =
+      savedLanguage;
+
+  } else {
+
+    languageSelect.value =
+      "en";
+
+  }
+
+
+  languageSelect.addEventListener(
+    "change",
+    function () {
+
+      const language =
+        this.value;
+
+
+      sessionStorage.setItem(
+        "ZFileo-language",
+        language
+      );
+
+
+      const googleSelect =
+        document.querySelector(".goog-te-combo");
+
+
+      if (!googleSelect) {
+
+        console.log(
+          "Google Translate not loaded yet"
+        );
+
+        return;
+
+      }
+
+
+      googleSelect.value =
+        language;
+
+
+      googleSelect.dispatchEvent(
+        new Event("change")
+      );
+
+    }
+  );
+
+});
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const closeMobileMenu = document.getElementById("closeMobileMenu");
+
+    /* OPEN MENU */
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", function () {
+            mobileMenu.classList.add("active");
+            document.body.style.overflow = "hidden";
+        });
+    }
+
+    /* CLOSE MENU */
+    if (closeMobileMenu && mobileMenu) {
+        closeMobileMenu.addEventListener("click", function () {
+            mobileMenu.classList.remove("active");
+            document.body.style.overflow = "";
+        });
+    }
+
+    /* LINK CLICK â†’ MENU CLOSE */
+    if (mobileMenu) {
+        mobileMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                mobileMenu.classList.remove("active");
+                document.body.style.overflow = "";
+            });
+        });
+    }
+
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const mobileDetails =
+        document.querySelectorAll(".mobile-menu details");
+
+    mobileDetails.forEach(function (currentDetails) {
+
+        currentDetails.addEventListener("toggle", function () {
+
+            if (!currentDetails.open) {
+                return;
+            }
+
+            mobileDetails.forEach(function (otherDetails) {
+
+                if (otherDetails !== currentDetails) {
+                    otherDetails.removeAttribute("open");
+                }
+
+            });
+
+        });
+
+    });
+
+});
+</script>
+
+
+
+<!-- =========================================================
+     COMMON SCRIPTS
+     ========================================================= -->
+
+<script src="script.js"></script>
+
+<script src="search.js"></script>
+
+<script src="account/js/navbar-auth.js"></script>
+
+
+</body>
+</html>
+
