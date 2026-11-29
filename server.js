@@ -3,7 +3,7 @@ require("dotenv").config();
 
 const express = require("express");
 const session = require("express-session");
-const SQLiteStore = require("connect-sqlite3")(session);
+const TursoSessionStore = require("./account/backend/tursoSessionStore");
 const helmet = require("helmet");
 const rateLimitPackage = require("express-rate-limit");
 const path = require("path");
@@ -190,16 +190,9 @@ if (isProduction) {
 // =====================================================
 // DATABASE INITIALIZATION
 // =====================================================
-//
-// Current Google-only userModel opens the existing
-// ZFileo database itself.
-//
-// We keep databaseReady so the existing auth and
-// health-check flow remains unchanged.
-// =====================================================
 
-const databaseReady =
-    Promise.resolve();
+const { initializeDatabase } = require("./account/backend/database");
+const databaseReady = initializeDatabase();
 
 
 // =====================================================
@@ -235,19 +228,7 @@ app.use(
 // SESSION
 // =====================================================
 
-const sessionStore =
-    new SQLiteStore({
-
-        db: "sessions.sqlite",
-
-        dir: path.join(
-            __dirname,
-            "data"
-        ),
-
-        concurrentDB: true
-    });
-
+const sessionStore = new TursoSessionStore();
 
 app.use(
     session({
