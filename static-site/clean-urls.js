@@ -22,9 +22,9 @@
         "/privacy.html": "/privacy-policy-zfileo",
         "/about.html": "/about-zfileo",
         "/linkDownloader.html": "/video-audio-downloader",
-        "/dashboard.html": "/dashboard-zfileo",
-        "/login.html": "/login-zfileo",
-        "/signup.html": "/signup-zfileo"
+        "/account/dashboard.html": "/account/dashboard-zfileo",
+        "/account/login.html": "/account/login-zfileo",
+        "/account/signup.html": "/account/signup-zfileo"
     };
 
     const currentPath = window.location.pathname.replace(/^\/static-site/, "");
