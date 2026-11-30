@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zfileo.com/sitemap_zfileo.xml
+Sitemap: https://zfileo.com/sitemap.xml
