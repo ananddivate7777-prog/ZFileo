@@ -3273,7 +3273,7 @@ exports.generateQR = async (req, res) => {
         } else {
 
             qrData =
-                `${req.protocol}://${req.get("host")}/qr/view/${qrId}`;
+    `https://zfileo.com/qr/view/${qrId}`;
 
         }
 
