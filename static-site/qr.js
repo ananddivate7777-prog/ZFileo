@@ -220,11 +220,9 @@ generateQrBtn.addEventListener(
             // -----------------------------------------
             // SHOW QR
             // -----------------------------------------
-
-            qrImage.src =
-                data.previewUrl ||
-                data.downloadUrl;
-
+qrImage.src = window.backendUrl(
+    data.previewUrl || data.downloadUrl
+);
 
             qrResult.style.display =
                 "block";
