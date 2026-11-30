@@ -334,6 +334,18 @@ app.get(
                 fileName
             );
 
+            res.removeHeader("X-Frame-Options");
+
+res.setHeader(
+    "Cross-Origin-Resource-Policy",
+    "cross-origin"
+);
+
+res.setHeader(
+    "Content-Security-Policy",
+    "frame-ancestors https://zfileo.com"
+);
+
             res.sendFile(
                 filePath,
                 {
