@@ -1,4 +1,4 @@
-/* =====================================================
+﻿/* =====================================================
    ZFileo SEARCH
 ===================================================== */
 
@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Merge PDF",
             description: "Combine multiple PDF files into one document.",
             icon: "fa-layer-group",
-            url: "merge.html",
+            url: "/merge-pdf",
             keywords: [
                 "merge",
                 "pdf",
@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Compress PDF",
             description: "Reduce PDF file size while keeping good quality.",
             icon: "fa-file-zipper",
-            url: "compress.html",
+            url: "/compress-files",
             keywords: [
                 "compress",
                 "compression",
@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Split PDF",
             description: "Convert PDF pages into high-quality images.",
             icon: "fa-file-image",
-            url: "pdfToImages.html",
+            url: "/split-pdf",
             keywords: [
                 "pdf",
                 "image",
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "PDF to PPT",
             description: "Convert PDF files into PowerPoint presentations.",
             icon: "fa-file-powerpoint",
-            url: "pdfToPpt.html",
+            url: "/pdf-to-ppt",
             keywords: [
                 "pdf",
                 "ppt",
@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "PPT to PDF",
             description: "Convert PowerPoint presentations into PDF files.",
             icon: "fa-file-pdf",
-            url: "pptToPdf.html",
+            url: "/pptx-to-pdf",
             keywords: [
                 "ppt",
                 "pptx",
@@ -124,7 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Split PDF",
             description: "Split PDF files into separate pages or documents.",
             icon: "fa-scissors",
-            url: "pdfToImages.html",
+            url: "/split-pdf",
             keywords: [
                 "split",
                 "pdf",
@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Image to PDF",
             description: "Convert JPG and PNG images into PDF files.",
             icon: "fa-file-pdf",
-            url: "ImageToPdf.html",
+            url: "/image-to-pdf",
             keywords: [
                 "image",
                 "jpg",
@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Image Compressor",
             description: "Reduce image file size quickly and easily.",
             icon: "fa-file-zipper",
-            url: "compress.html",
+            url: "/compress-files",
             keywords: [
                 "image",
                 "compress",
@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Image Resizer",
             description: "Resize your images quickly and easily.",
             icon: "fa-expand",
-            url: "image-resizer.html",
+            url: "/image-resizer",
             keywords: [
                 "image",
                 "resize",
@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Image Converter",
             description: "Convert images to different formats.",
             icon: "fa-file-image",
-            url: "imageConverter.html",
+            url: "/image-converter",
             keywords: [
                 "image",
                 "converter",
@@ -207,7 +207,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "JPG Converter",
             description: "Convert images to JPG format.",
             icon: "fa-file-image",
-            url: "imageConverter.html?format=jpg",
+            url: "/image-converter?format=jpg",
             keywords: [
                 "jpg",
                 "jpeg",
@@ -221,7 +221,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "JPEG Converter",
             description: "Convert images to JPEG format.",
             icon: "fa-file-image",
-            url: "imageConverter.html?format=jpeg",
+            url: "/image-converter?format=jpeg",
             keywords: [
                 "jpeg",
                 "jpg",
@@ -235,7 +235,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "PNG Converter",
             description: "Convert images to PNG format.",
             icon: "fa-file-image",
-            url: "imageConverter.html?format=png",
+            url: "/image-converter?format=png",
             keywords: [
                 "png",
                 "image",
@@ -248,7 +248,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "WebP Converter",
             description: "Convert images to WebP format.",
             icon: "fa-file-image",
-            url: "imageConverter.html?format=webp",
+            url: "/image-converter?format=webp",
             keywords: [
                 "webp",
                 "image",
@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "GIF Converter",
             description: "Convert images to GIF format.",
             icon: "fa-file-image",
-            url: "imageConverter.html?format=gif",
+            url: "/image-converter?format=gif",
             keywords: [
                 "gif",
                 "image",
@@ -274,7 +274,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "TIFF Converter",
             description: "Convert images to TIFF format.",
             icon: "fa-file-image",
-            url: "imageConverter.html?format=tiff",
+            url: "/image-converter?format=tiff",
             keywords: [
                 "tiff",
                 "image",
@@ -287,7 +287,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "AVIF Converter",
             description: "Convert images to AVIF format.",
             icon: "fa-file-image",
-            url: "imageConverter.html?format=avif",
+            url: "/image-converter?format=avif",
             keywords: [
                 "avif",
                 "image",
@@ -305,7 +305,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Video Converter",
             description: "Convert videos to different formats.",
             icon: "fa-video",
-            url: "videoConverter.html",
+            url: "/video-converter",
             keywords: [
                 "video",
                 "converter",
@@ -318,7 +318,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Video to Audio",
             description: "Extract audio from video files.",
             icon: "fa-music",
-            url: "videoToAudio.html",
+            url: "/video-to-audio",
             keywords: [
                 "video",
                 "audio",
@@ -332,7 +332,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "MP4 Converter",
             description: "Convert videos to MP4 format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=mp4",
+            url: "/video-converter?format=mp4",
             keywords: [
                 "mp4",
                 "video",
@@ -345,7 +345,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "MKV Converter",
             description: "Convert videos to MKV format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=mkv",
+            url: "/video-converter?format=mkv",
             keywords: [
                 "mkv",
                 "video",
@@ -358,7 +358,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "WebM Converter",
             description: "Convert videos to WebM format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=webm",
+            url: "/video-converter?format=webm",
             keywords: [
                 "webm",
                 "video",
@@ -371,7 +371,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "AVI Converter",
             description: "Convert videos to AVI format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=avi",
+            url: "/video-converter?format=avi",
             keywords: [
                 "avi",
                 "video",
@@ -384,7 +384,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "MOV Converter",
             description: "Convert videos to MOV format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=mov",
+            url: "/video-converter?format=mov",
             keywords: [
                 "mov",
                 "video",
@@ -397,7 +397,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "WMV Converter",
             description: "Convert videos to WMV format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=wmv",
+            url: "/video-converter?format=wmv",
             keywords: [
                 "wmv",
                 "video",
@@ -410,7 +410,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "FLV Converter",
             description: "Convert videos to FLV format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=flv",
+            url: "/video-converter?format=flv",
             keywords: [
                 "flv",
                 "video",
@@ -423,7 +423,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "MPEG Converter",
             description: "Convert videos to MPEG format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=mpeg",
+            url: "/video-converter?format=mpeg",
             keywords: [
                 "mpeg",
                 "video",
@@ -436,7 +436,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "MPG Converter",
             description: "Convert videos to MPG format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=mpg",
+            url: "/video-converter?format=mpg",
             keywords: [
                 "mpg",
                 "mpeg",
@@ -450,7 +450,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "M4V Converter",
             description: "Convert videos to M4V format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=m4v",
+            url: "/video-converter?format=m4v",
             keywords: [
                 "m4v",
                 "video",
@@ -463,7 +463,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "3GP Converter",
             description: "Convert videos to 3GP format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=3gp",
+            url: "/video-converter?format=3gp",
             keywords: [
                 "3gp",
                 "video",
@@ -476,7 +476,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "3G2 Converter",
             description: "Convert videos to 3G2 format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=3g2",
+            url: "/video-converter?format=3g2",
             keywords: [
                 "3g2",
                 "video",
@@ -489,7 +489,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "TS Converter",
             description: "Convert videos to TS format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=ts",
+            url: "/video-converter?format=ts",
             keywords: [
                 "ts",
                 "video",
@@ -502,7 +502,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "M2TS Converter",
             description: "Convert videos to M2TS format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=m2ts",
+            url: "/video-converter?format=m2ts",
             keywords: [
                 "m2ts",
                 "video",
@@ -515,7 +515,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "MTS Converter",
             description: "Convert videos to MTS format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=mts",
+            url: "/video-converter?format=mts",
             keywords: [
                 "mts",
                 "video",
@@ -528,7 +528,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "VOB Converter",
             description: "Convert videos to VOB format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=vob",
+            url: "/video-converter?format=vob",
             keywords: [
                 "vob",
                 "video",
@@ -541,7 +541,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "OGV Converter",
             description: "Convert videos to OGV format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=ogv",
+            url: "/video-converter?format=ogv",
             keywords: [
                 "ogv",
                 "video",
@@ -554,7 +554,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "F4V Converter",
             description: "Convert videos to F4V format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=f4v",
+            url: "/video-converter?format=f4v",
             keywords: [
                 "f4v",
                 "video",
@@ -567,7 +567,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "ASF Converter",
             description: "Convert videos to ASF format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=asf",
+            url: "/video-converter?format=asf",
             keywords: [
                 "asf",
                 "video",
@@ -580,7 +580,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "M2V Converter",
             description: "Convert videos to M2V format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=m2v",
+            url: "/video-converter?format=m2v",
             keywords: [
                 "m2v",
                 "video",
@@ -593,7 +593,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "OGM Converter",
             description: "Convert videos to OGM format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=ogm",
+            url: "/video-converter?format=ogm",
             keywords: [
                 "ogm",
                 "video",
@@ -606,7 +606,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "IVF Converter",
             description: "Convert videos to IVF format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=ivf",
+            url: "/video-converter?format=ivf",
             keywords: [
                 "ivf",
                 "video",
@@ -619,7 +619,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Y4M Converter",
             description: "Convert videos to Y4M format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=y4m",
+            url: "/video-converter?format=y4m",
             keywords: [
                 "y4m",
                 "video",
@@ -632,7 +632,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "NUT Converter",
             description: "Convert videos to NUT format.",
             icon: "fa-video",
-            url: "videoConverter.html?format=nut",
+            url: "/video-converter?format=nut",
             keywords: [
                 "nut",
                 "video",
@@ -650,7 +650,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Audio Converter",
             description: "Convert audio files to different formats.",
             icon: "fa-microphone",
-            url: "audioConverter.html",
+            url: "/audio-converter",
             keywords: [
                 "audio",
                 "converter",
@@ -664,7 +664,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "MP3 Converter",
             description: "Convert audio files to MP3 format.",
             icon: "fa-music",
-            url: "AudioConverter.html?format=mp3",
+            url: "/audio-converter?format=mp3",
             keywords: [
                 "mp3",
                 "audio",
@@ -678,7 +678,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "WAV Converter",
             description: "Convert audio files to WAV format.",
             icon: "fa-music",
-            url: "AudioConverter.html?format=wav",
+            url: "/audio-converter?format=wav",
             keywords: [
                 "wav",
                 "audio",
@@ -691,7 +691,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "AAC Converter",
             description: "Convert audio files to AAC format.",
             icon: "fa-music",
-            url: "AudioConverter.html?format=aac",
+            url: "/audio-converter?format=aac",
             keywords: [
                 "aac",
                 "audio",
@@ -704,7 +704,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "FLAC Converter",
             description: "Convert audio files to FLAC format.",
             icon: "fa-music",
-            url: "AudioConverter.html?format=flac",
+            url: "/audio-converter?format=flac",
             keywords: [
                 "flac",
                 "audio",
@@ -717,7 +717,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "OGG Converter",
             description: "Convert audio files to OGG format.",
             icon: "fa-music",
-            url: "AudioConverter.html?format=ogg",
+            url: "/audio-converter?format=ogg",
             keywords: [
                 "ogg",
                 "audio",
@@ -730,7 +730,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "M4A Converter",
             description: "Convert audio files to M4A format.",
             icon: "fa-music",
-            url: "AudioConverter.html?format=m4a",
+            url: "/audio-converter?format=m4a",
             keywords: [
                 "m4a",
                 "audio",
@@ -743,7 +743,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "WMA Converter",
             description: "Convert audio files to WMA format.",
             icon: "fa-music",
-            url: "AudioConverter.html?format=wma",
+            url: "/audio-converter?format=wma",
             keywords: [
                 "wma",
                 "audio",
@@ -756,7 +756,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "OPUS Converter",
             description: "Convert audio files to OPUS format.",
             icon: "fa-music",
-            url: "AudioConverter.html?format=opus",
+            url: "/audio-converter?format=opus",
             keywords: [
                 "opus",
                 "audio",
@@ -769,7 +769,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "AIFF Converter",
             description: "Convert audio files to AIFF format.",
             icon: "fa-music",
-            url: "AudioConverter.html?format=aiff",
+            url: "/audio-converter?format=aiff",
             keywords: [
                 "aiff",
                 "audio",
@@ -782,7 +782,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "MPEG Audio Converter",
             description: "Convert audio files to MPEG format.",
             icon: "fa-music",
-            url: "AudioConverter.html?format=mpeg",
+            url: "/audio-converter?format=mpeg",
             keywords: [
                 "mpeg",
                 "audio",
@@ -800,7 +800,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "PDF to Word",
             description: "Convert PDF documents into editable Word files.",
             icon: "fa-file-word",
-            url: "pdfToWord.html",
+            url: "/pdf-to-word",
             keywords: [
                 "pdf",
                 "word",
@@ -815,7 +815,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "Word to PDF",
             description: "Convert Word documents into PDF files.",
             icon: "fa-file-pdf",
-            url: "wordToPdf.html",
+            url: "/docx-to-pdf",
             keywords: [
                 "word",
                 "doc",
@@ -850,7 +850,7 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "QR Generator",
             description: "Convert text or links into QR codes.",
             icon: "fa-qrcode",
-            url: "QR.html",
+            url: "/qr-code-generator",
             keywords: [
                 "qr",
                 "qrcode",

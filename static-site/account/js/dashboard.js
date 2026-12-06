@@ -1,4 +1,4 @@
-// =====================================================
+﻿// =====================================================
 // ZFileo - ACCOUNT DASHBOARD
 // =====================================================
 
@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ) {
 
                 window.location.href =
-                    "/account/login.html";
+                    "/account/login-zfileo";
 
                 return;
             }
@@ -212,7 +212,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const email =
             user.email ||
-            "—";
+            "â€”";
 
 
         // -----------------------------------------
@@ -545,7 +545,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!date) {
 
-            return "—";
+            return "â€”";
 
         }
 
@@ -583,7 +583,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!date) {
 
-            return "—";
+            return "â€”";
 
         }
 
@@ -625,7 +625,7 @@ document.addEventListener("DOMContentLoaded", () => {
             bytes === ""
         ) {
 
-            return "—";
+            return "â€”";
 
         }
 
@@ -639,7 +639,7 @@ document.addEventListener("DOMContentLoaded", () => {
             size < 0
         ) {
 
-            return "—";
+            return "â€”";
 
         }
 
@@ -1073,12 +1073,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const source =
                     conversion.source_format ||
-                    "—";
+                    "â€”";
 
 
                 const target =
                     conversion.target_format ||
-                    "—";
+                    "â€”";
 
 
                 const format =
@@ -1093,7 +1093,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 format.textContent =
                     source +
-                    " → " +
+                    " â†’ " +
                     target;
 
 
@@ -1337,7 +1337,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                     window.location.href =
-                        "/account/login.html";
+                        "/account/login-zfileo";
 
 
                 } catch (error) {

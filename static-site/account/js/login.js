@@ -1,4 +1,4 @@
-// =====================================================
+﻿// =====================================================
 // ZFileo - LOGIN
 // =====================================================
 
@@ -135,7 +135,7 @@ if (loginForm) {
                     );
 
                     window.location.href =
-                        "dashboard.html";
+                        "/account/dashboard-zfileo";
 
                     return;
                 }
@@ -225,7 +225,7 @@ if (googleResult === "welcome") {
     );
 
     window.location.href =
-        "dashboard.html";
+        "/account/dashboard-zfileo";
 
 
 } else if (googleResult === "created") {
@@ -236,7 +236,7 @@ if (googleResult === "welcome") {
     );
 
     window.location.href =
-        "dashboard.html";
+        "/account/dashboard-zfileo";
 
 
 } else if (googleResult === "cancelled") {
@@ -270,6 +270,6 @@ if (googleResult) {
     window.history.replaceState(
         {},
         document.title,
-        "login.html"
+        "/account/login-zfileo"
     );
 }
