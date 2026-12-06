@@ -1093,7 +1093,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 format.textContent =
                     source +
-                    " â†’ " +
+                    " \u2192 " +
                     target;
 
 
