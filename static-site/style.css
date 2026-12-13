@@ -7111,3 +7111,20 @@ body .page-ad-layout > .page-main-content {
         display: none !important;
     }
 }
+
+/* Mobile Ad - Hidden by default */
+.mobile-only-ad {
+    display: none;
+}
+
+/* Show only on mobile */
+@media screen and (max-width: 768px) {
+    .mobile-only-ad {
+        display: block;
+        width: 100%;
+        max-width: 320px;
+        margin: 15px auto 20px;
+        text-align: center;
+        overflow: hidden;
+    }
+}
