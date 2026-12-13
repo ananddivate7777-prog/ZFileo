@@ -7111,11 +7111,33 @@ body .page-ad-layout > .page-main-content {
 }
 
 @media (max-width: 768px) {
+
+    /* Remove desktop side ad layout on mobile */
+    body .page-ad-layout {
+        display: block !important;
+        width: 100%;
+        padding: 0 !important;
+        margin: 0;
+        gap: 0;
+    }
+
+    /* Hide desktop side ads */
     .left-ad,
     .right-ad {
         display: none !important;
     }
 
+    /* Restore full available content width */
+    body .page-ad-layout > .page-main-content {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex: none;
+        box-sizing: border-box;
+    }
+
+    /* Hide mobile ad for now */
     .mobile-only-ad {
         display: none !important;
         margin: 0 !important;
@@ -7123,9 +7145,8 @@ body .page-ad-layout > .page-main-content {
         min-height: 0 !important;
         height: 0 !important;
     }
-}
 
-@media screen and (max-width: 768px) {
+    /* Hide desktop banner and its reserved space */
     .adsterra-desktop {
         display: none !important;
         min-height: 0 !important;
