@@ -7105,26 +7105,22 @@ body .page-ad-layout > .page-main-content {
     margin: 0 auto;
 }
 
-@media (max-width: 768px) {
-    .left-ad,
-    .right-ad {
-        display: none !important;
-    }
-}
-
 /* Mobile Ad - Hidden by default */
 .mobile-only-ad {
     display: none;
 }
 
-/* Show only on mobile */
-@media screen and (max-width: 768px) {
+@media (max-width: 768px) {
+    .left-ad,
+    .right-ad {
+        display: none !important;
+    }
+
     .mobile-only-ad {
-        display: block;
-        width: 100%;
-        max-width: 320px;
-        margin: 15px auto 20px;
-        text-align: center;
-        overflow: hidden;
+        display: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        height: 0 !important;
     }
 }
