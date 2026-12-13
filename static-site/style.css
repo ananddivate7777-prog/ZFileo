@@ -7124,3 +7124,13 @@ body .page-ad-layout > .page-main-content {
         height: 0 !important;
     }
 }
+
+@media screen and (max-width: 768px) {
+    .adsterra-desktop {
+        display: none !important;
+        min-height: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
